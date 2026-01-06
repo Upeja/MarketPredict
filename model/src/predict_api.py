@@ -1,52 +1,72 @@
-from fastapi import APIRouter
+# model/src/predict_api.py
+
+from fastapi import APIRouter, HTTPException
 import numpy as np
 import pandas as pd
 from tensorflow.keras.models import load_model
 import joblib
 from pathlib import Path
+import re
 
-router = APIRouter(
-    prefix="/predict",
-    tags=["Predict"]
-)
+router = APIRouter(prefix="/predict", tags=["Predict"])
 
-# Paths
 ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "dataset" / "cleaned_sales_long.csv"
 MODEL_DIR = ROOT / "model_files"
 
-model = load_model(MODEL_DIR / "gru_model.keras")
-scaler = joblib.load(MODEL_DIR / "scaler.pkl")
+SEQ_LEN = 6
 
-@router.get("/next/{product_name}")
-def predict_next(product_name: str):
-    # Load data
-    df = pd.read_csv(ROOT / "dataset" / "cleaned_sales_long.csv")
+# -----------------------------
+# Helpers
+# -----------------------------
+def safe_name(name: str) -> str:
+    return re.sub(r'[\\/:*?"<>|]', "_", name)
 
-    # Filter for the selected product
-    df_product = df[df["product"] == product_name].sort_values("month")
+@router.get("/next")
+def predict_next(product: str):
 
-    if df_product.empty:
-        return {"error": f"No data found for product: {product_name}"}
+    df = pd.read_csv(DATA)
+    df["month"] = pd.to_datetime(df["month"])
 
-    # Take last 6 values
-    values = df_product["value"].values[-6:].reshape(-1, 1)
+    # ✅ SAME SEASONAL FEATURES AS TRAINING
+    df["month_num"] = df["month"].dt.month
+    df["month_sin"] = np.sin(2 * np.pi * df["month_num"] / 12)
+    df["month_cos"] = np.cos(2 * np.pi * df["month_num"] / 12)
+    df["is_april"] = (df["month_num"] == 4).astype(int)
+    df["is_december"] = (df["month_num"] == 12).astype(int)
 
-    # Load scaler
-    scaler = joblib.load("model_files/scaler.pkl")
-    values_scaled = scaler.transform(values)
+    df_p = df[df["product"] == product].sort_values("month")
 
-    # Prepare input
-    X_input = np.array(values_scaled).reshape(1, 6, 1)
+    if len(df_p) < SEQ_LEN:
+        raise HTTPException(status_code=400, detail="Not enough data")
 
-    # Load model
-    model = load_model("model_files/gru_model.keras")
+    safe_product = safe_name(product)
 
-    # Predict
-    pred_scaled = model.predict(X_input)
-    pred = scaler.inverse_transform(pred_scaled)
+    model_path = MODEL_DIR / f"{safe_product}_gru.keras"
+    scaler_path = MODEL_DIR / f"{safe_product}_scaler.pkl"
 
-    # Response
+    if not model_path.exists() or not scaler_path.exists():
+        raise HTTPException(status_code=404, detail="Model not found")
+
+    model = load_model(model_path)
+    scaler = joblib.load(scaler_path)
+
+    # ✅ LAST SEQ_LEN ROWS WITH SAME FEATURES
+    features = df_p[
+        ["value", "month_sin", "month_cos", "is_april", "is_december"]
+    ].tail(SEQ_LEN).values
+
+    scaled = scaler.transform(features)
+    X = scaled.reshape(1, SEQ_LEN, 5)
+
+    pred_scaled = model.predict(X)
+
+    # ✅ Inverse only sales (index 0)
+    dummy = np.zeros((1, 5))
+    dummy[0, 0] = pred_scaled[0, 0]
+    pred = scaler.inverse_transform(dummy)
+
     return {
-        "product": product_name,
-        "next_month_prediction": float(pred[0][0])
+        "product": product,
+        "predicted_sales": float(pred[0][0])
     }
