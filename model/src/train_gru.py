@@ -1,5 +1,3 @@
-# model/src/train_gru.py
-
 import numpy as np
 import pandas as pd
 from pathlib import Path
@@ -11,7 +9,7 @@ from tensorflow.keras.layers import GRU, Dense, Dropout, Input
 from tensorflow.keras.callbacks import EarlyStopping
 import joblib
 
-print("===== Training GRU Models (Per Product + Seasonal Awareness) =====")
+print("===== Training GRU Models (Single Feature: value) =====")
 
 # -----------------------------
 # Paths
@@ -32,7 +30,6 @@ BATCH_SIZE = 8
 # Helpers
 # -----------------------------
 def safe_name(name: str) -> str:
-    """Make product name safe for Windows file system"""
     return re.sub(r'[\\/:*?"<>|]', "_", name)
 
 # -----------------------------
@@ -41,49 +38,36 @@ def safe_name(name: str) -> str:
 df = pd.read_csv(DATA_LONG)
 df["month"] = pd.to_datetime(df["month"])
 
-# ✅ SEASONAL FEATURES
-df["month_num"] = df["month"].dt.month
-df["month_sin"] = np.sin(2 * np.pi * df["month_num"] / 12)
-df["month_cos"] = np.cos(2 * np.pi * df["month_num"] / 12)
-df["is_april"] = (df["month_num"] == 4).astype(int)
-df["is_december"] = (df["month_num"] == 12).astype(int)
-
 products = df["product"].unique()
-print("Products found:", products)
+print("Products:", products)
 
 # -----------------------------
 # Train per product
 # -----------------------------
 for product in products:
-    print(f"\n--- Training model for {product} ---")
+    print(f"\nTraining: {product}")
 
     df_p = df[df["product"] == product].sort_values("month")
 
     if len(df_p) < SEQ_LEN + 1:
-        print("Not enough data, skipping.")
+        print("Skipped (not enough data)")
         continue
 
-    # ✅ FEATURE SET (5 FEATURES)
-    features = df_p[
-        ["value", "month_sin", "month_cos", "is_april", "is_december"]
-    ].values
+    values = df_p["value"].values.reshape(-1, 1)
 
     scaler = MinMaxScaler()
-    scaled = scaler.fit_transform(features)
+    scaled = scaler.fit_transform(values)
 
     X, y = [], []
     for i in range(len(scaled) - SEQ_LEN):
         X.append(scaled[i:i + SEQ_LEN])
-        y.append(scaled[i + SEQ_LEN][0])  # predict SALES only
+        y.append(scaled[i + SEQ_LEN])
 
     X = np.array(X)
     y = np.array(y)
 
-    # -----------------------------
-    # GRU Model
-    # -----------------------------
     model = Sequential([
-        Input(shape=(SEQ_LEN, 5)),  # ✅ 5 FEATURES
+        Input(shape=(SEQ_LEN, 1)),
         GRU(64),
         Dropout(0.2),
         Dense(1)
@@ -96,24 +80,14 @@ for product in products:
         y,
         epochs=EPOCHS,
         batch_size=BATCH_SIZE,
-        callbacks=[
-            EarlyStopping(
-                monitor="loss",
-                patience=8,
-                restore_best_weights=True
-            )
-        ],
+        callbacks=[EarlyStopping(patience=8, restore_best_weights=True)],
         verbose=0
     )
 
-    # -----------------------------
-    # Save model + scaler
-    # -----------------------------
     safe_product = safe_name(product)
-
     model.save(OUT_DIR / f"{safe_product}_gru.keras")
     joblib.dump(scaler, OUT_DIR / f"{safe_product}_scaler.pkl")
 
-    print(f"[OK] Saved model & scaler for {product}")
+    print("Saved model & scaler")
 
-print("\n✅ All product models trained successfully (Season-aware)")
+print("\n✅ ALL MODELS TRAINED SUCCESSFULLY")

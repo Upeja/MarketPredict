@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from predict_api import router as predict_router
 
-app = FastAPI()
+app = FastAPI(title="MarketPredict API")
 
 # ✅ CORS FIX
 app.add_middleware(
