@@ -9,7 +9,7 @@ from tensorflow.keras.layers import GRU, Dense, Dropout, Input
 from tensorflow.keras.callbacks import EarlyStopping
 import joblib
 
-print("===== Training GRU Models (Single Feature: value) =====")
+print("===== Training GRU Models (Baseline Demand Only) =====")
 
 # -----------------------------
 # Paths
@@ -39,18 +39,18 @@ df = pd.read_csv(DATA_LONG)
 df["month"] = pd.to_datetime(df["month"])
 
 products = df["product"].unique()
-print("Products:", products)
+print("Products found:", products)
 
 # -----------------------------
 # Train per product
 # -----------------------------
 for product in products:
-    print(f"\nTraining: {product}")
+    print(f"\n--- Training model for {product} ---")
 
     df_p = df[df["product"] == product].sort_values("month")
 
     if len(df_p) < SEQ_LEN + 1:
-        print("Skipped (not enough data)")
+        print("Not enough data, skipping.")
         continue
 
     values = df_p["value"].values.reshape(-1, 1)
@@ -66,6 +66,9 @@ for product in products:
     X = np.array(X)
     y = np.array(y)
 
+    # -----------------------------
+    # GRU Model
+    # -----------------------------
     model = Sequential([
         Input(shape=(SEQ_LEN, 1)),
         GRU(64),
@@ -80,14 +83,21 @@ for product in products:
         y,
         epochs=EPOCHS,
         batch_size=BATCH_SIZE,
-        callbacks=[EarlyStopping(patience=8, restore_best_weights=True)],
+        callbacks=[
+            EarlyStopping(
+                monitor="loss",
+                patience=8,
+                restore_best_weights=True
+            )
+        ],
         verbose=0
     )
 
     safe_product = safe_name(product)
+
     model.save(OUT_DIR / f"{safe_product}_gru.keras")
     joblib.dump(scaler, OUT_DIR / f"{safe_product}_scaler.pkl")
 
-    print("Saved model & scaler")
+    print(f"[OK] Saved model & scaler for {product}")
 
-print("\n✅ ALL MODELS TRAINED SUCCESSFULLY")
+print("\n✅ All product models trained successfully")
