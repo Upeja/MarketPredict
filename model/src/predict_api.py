@@ -105,3 +105,70 @@ def predict_next(product: str):
         "growth_percent": round(float(growth_pct), 2),
         "prediction_month": int(next_month)
     }
+
+@router.get("/rolling")
+def predict_rolling(product: str, months: int = 3):
+
+    if months < 1 or months > 12:
+        raise HTTPException(status_code=400, detail="Months must be 1–12")
+
+    df = pd.read_csv(DATA)
+    df["month"] = pd.to_datetime(df["month"])
+
+    df_p = df[df["product"] == product].sort_values("month")
+
+    if len(df_p) < SEQ_LEN:
+        raise HTTPException(status_code=400, detail="Not enough data")
+
+    safe_product = safe_name(product)
+
+    model_path = MODEL_DIR / f"{safe_product}_gru.keras"
+    scaler_path = MODEL_DIR / f"{safe_product}_scaler.pkl"
+
+    if not model_path.exists() or not scaler_path.exists():
+        raise HTTPException(status_code=404, detail="Model not found")
+
+    model = load_model(model_path)
+    scaler = joblib.load(scaler_path)
+
+    history = df_p["value"].values.tolist()
+    dates = df_p["month"].tolist()
+
+    predictions = []
+
+    for i in range(months):
+        last_seq = np.array(history[-SEQ_LEN:]).reshape(-1, 1)
+        scaled = scaler.transform(last_seq)
+        X = scaled.reshape(1, SEQ_LEN, 1)
+
+        pred_scaled = model.predict(X, verbose=0)
+        base_pred = scaler.inverse_transform(pred_scaled)[0][0]
+
+        last_month_sales = history[-1]
+        recent_avg = np.mean(history[-3:])
+
+        # Stabilisation
+        smoothed = smooth_prediction(base_pred, last_month_sales)
+        capped = apply_growth_cap(smoothed, last_month_sales)
+        floored = apply_floor(capped, recent_avg)
+
+        next_month = (dates[-1] + pd.DateOffset(months=1)).month
+        final_pred = december_growth_guard(
+            floored,
+            last_month_sales,
+            next_month
+        )
+
+        history.append(final_pred)
+        dates.append(dates[-1] + pd.DateOffset(months=1))
+
+        predictions.append({
+            "month": dates[-1].strftime("%Y-%m"),
+            "predicted_sales": round(float(final_pred), 2)
+        })
+
+    return {
+        "product": product,
+        "forecast_horizon": months,
+        "rolling_predictions": predictions
+    }

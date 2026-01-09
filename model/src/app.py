@@ -1,10 +1,10 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from predict_api import router as predict_router
+from predict_manual_api import router as manual_router   # ✅ ADD
 
 app = FastAPI(title="MarketPredict API")
 
-# ✅ CORS FIX
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:3000"],
@@ -14,3 +14,4 @@ app.add_middleware(
 )
 
 app.include_router(predict_router)
+app.include_router(manual_router)   # ✅ ADD
