@@ -37,7 +37,7 @@ def smooth_prediction(pred, last, alpha=0.6):
 
 def apply_growth_cap(pred, last, max_growth=0.40):
     max_allowed = last * (1 + max_growth)
-    min_allowed = last * 0.80   # prevent sudden collapse
+    min_allowed = last * 0.85   # protect December collapse
     return max(min(pred, max_allowed), min_allowed)
 
 def apply_floor(pred, recent_avg, ratio=0.75):
@@ -63,7 +63,6 @@ def predict_manual(data: ManualInput):
 
     df = pd.read_csv(DATA)
     df["month"] = pd.to_datetime(df["month"])
-    df["month_num"] = df["month"].dt.month
 
     df_p = df[df["product"] == data.product].sort_values("month")
 
@@ -85,38 +84,35 @@ def predict_manual(data: ManualInput):
     scaler = joblib.load(scaler_path)
 
     # --------------------------------------------------
-    # Build sequence with MANUAL input
+    # Build SEQUENCE (ONLY SALES — MATCH TRAINING)
     # --------------------------------------------------
-    last_hist = df_p[["value", "month_num"]].tail(SEQ_LEN - 1)
+    last_hist_sales = df_p["value"].tail(SEQ_LEN - 1).values
 
-    manual_month = pd.to_datetime(data.last_month + "-01")
-    manual_row = pd.DataFrame({
-        "value": [data.last_sales],
-        "month_num": [manual_month.month]
-    })
+    sales_seq = np.append(last_hist_sales, data.last_sales)
+    sales_seq = sales_seq.reshape(-1, 1)   # ✅ 1 FEATURE ONLY
 
-    seq_df = pd.concat([last_hist, manual_row], ignore_index=True)
-
-    scaled = scaler.transform(seq_df.values)
-    X = scaled.reshape(1, SEQ_LEN, 2)
+    scaled = scaler.transform(sales_seq)
+    X = scaled.reshape(1, SEQ_LEN, 1)
 
     pred_scaled = model.predict(X, verbose=0)
 
-    dummy = np.zeros((1, 2))
+    dummy = np.zeros((1, 1))
     dummy[0, 0] = pred_scaled[0, 0]
     base_pred = scaler.inverse_transform(dummy)[0][0]
 
     # --------------------------------------------------
-    # Business logic
+    # Business logic layer
     # --------------------------------------------------
     recent_avg = df_p["value"].tail(3).mean()
 
     smoothed = smooth_prediction(base_pred, data.last_sales)
 
+    manual_month = pd.to_datetime(data.last_month + "-01")
     next_month = (manual_month + pd.DateOffset(months=1)).month
-    uplift = seasonal_uplift(data.product, next_month)
 
+    uplift = seasonal_uplift(data.product, next_month)
     seasonal_adjusted = smoothed * uplift
+
     capped = apply_growth_cap(seasonal_adjusted, data.last_sales)
     final_pred = apply_floor(capped, recent_avg)
 
