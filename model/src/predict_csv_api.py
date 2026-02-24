@@ -71,19 +71,32 @@ def predict_from_csv(file: UploadFile = File(...)):
         raise HTTPException(status_code=400, detail="Only CSV files allowed")
 
     input_df = pd.read_csv(file.file)
-    required_cols = {"product", "month", "sales"}
+    
+    # Support both "sales" and "value" column names
+    if "sales" in input_df.columns:
+        input_df = input_df.rename(columns={"sales": "value"})
+    
+    required_cols = {"product", "month", "value"}
     if not required_cols.issubset(input_df.columns):
-        raise HTTPException(status_code=400, detail="CSV format invalid")
+        raise HTTPException(status_code=400, detail="CSV must contain: product, month, value")
 
     hist_df = pd.read_csv(DATA)
     hist_df["month"] = pd.to_datetime(hist_df["month"])
+
+    # Prepare data to append (ensure proper format)
+    input_df["month"] = pd.to_datetime(input_df["month"])
+    append_data = input_df[["month", "product", "value"]].copy()
+    
+    # Remove duplicates if data already exists
+    existing_dates = set(hist_df["month"].unique())
+    append_data = append_data[~append_data["month"].isin(existing_dates)]
 
     results = []
 
     for _, row in input_df.iterrows():
         product = row["product"]
-        last_sales = float(row["sales"])
-        last_month = pd.to_datetime(str(row["month"]) + "-01")
+        last_sales = float(row["value"])
+        last_month = pd.to_datetime(str(row["month"]).split()[0])  # Get just the date part
 
         df_p = hist_df[hist_df["product"] == product].sort_values("month")
         if len(df_p) < SEQ_LEN - 1:
@@ -136,8 +149,20 @@ def predict_from_csv(file: UploadFile = File(...)):
             "confidence_level": confidence_level(forecast[0]["growth_percent"]),
             "action_hint": action_hint(forecast[0]["trend"])
         })
+    
+    # Append new data to dataset if any
+    if len(append_data) > 0:
+        combined_df = pd.concat([hist_df, append_data], ignore_index=True)
+        combined_df = combined_df.sort_values(["month", "product"]).reset_index(drop=True)
+        combined_df["month"] = combined_df["month"].dt.strftime("%Y-%m-%d")
+        combined_df.to_csv(DATA, index=False)
+        data_appended = True
+    else:
+        data_appended = False
 
     return {
         "records": len(results),
-        "predictions": results
+        "predictions": results,
+        "data_appended": data_appended,
+        "message": f"Data updated: {len(append_data)} new records added to dataset" if data_appended else "No new data to append (already exists)"
     }

@@ -172,3 +172,95 @@ def predict_rolling(product: str, months: int = 3):
         "forecast_horizon": months,
         "rolling_predictions": predictions
     }
+@router.get("/chart")
+def get_chart_data(product: str, history_months: int = 12, forecast_months: int = 3):
+    """
+    Returns combined historical + predicted data for charting
+    Shows last N months of actual sales + M months of predictions
+    """
+    if history_months < 3 or history_months > 24:
+        raise HTTPException(status_code=400, detail="history_months must be 3-24")
+    if forecast_months < 1 or forecast_months > 12:
+        raise HTTPException(status_code=400, detail="forecast_months must be 1-12")
+
+    df = pd.read_csv(DATA)
+    df["month"] = pd.to_datetime(df["month"])
+
+    df_p = df[df["product"] == product].sort_values("month")
+
+    if len(df_p) < SEQ_LEN:
+        raise HTTPException(status_code=400, detail="Not enough data")
+
+    # Get historical data (last N months)
+    historical = df_p.tail(history_months)[["month", "value"]].copy()
+    historical["type"] = "Actual"
+    historical = historical.rename(columns={"value": "sales"})
+    historical["month"] = historical["month"].dt.strftime("%Y-%m")
+
+    # Get predictions (next M months)
+    safe_product = safe_name(product)
+    model_path = MODEL_DIR / f"{safe_product}_gru.keras"
+    scaler_path = MODEL_DIR / f"{safe_product}_scaler.pkl"
+
+    if not model_path.exists() or not scaler_path.exists():
+        raise HTTPException(status_code=404, detail="Model not found")
+
+    model = load_model(model_path)
+    scaler = joblib.load(scaler_path)
+
+    history_values = df_p["value"].values.tolist()
+    last_date = df_p["month"].iloc[-1]
+    dates_pred = [last_date]
+
+    predictions = []
+
+    for i in range(forecast_months):
+        last_seq = np.array(history_values[-SEQ_LEN:]).reshape(-1, 1)
+        scaled = scaler.transform(last_seq)
+        X = scaled.reshape(1, SEQ_LEN, 1)
+
+        pred_scaled = model.predict(X, verbose=0)
+        base_pred = scaler.inverse_transform(pred_scaled)[0][0]
+
+        last_month_sales = history_values[-1]
+        recent_avg = np.mean(history_values[-3:])
+
+        # Stabilization
+        smoothed = smooth_prediction(base_pred, last_month_sales)
+        capped = apply_growth_cap(smoothed, last_month_sales)
+        floored = apply_floor(capped, recent_avg)
+
+        next_month = (dates_pred[-1] + pd.DateOffset(months=1)).month
+        final_pred = december_growth_guard(
+            floored,
+            last_month_sales,
+            next_month
+        )
+
+        history_values.append(final_pred)
+        dates_pred.append(dates_pred[-1] + pd.DateOffset(months=1))
+
+        predictions.append({
+            "month": dates_pred[-1].strftime("%Y-%m"),
+            "sales": round(float(final_pred), 2),
+            "type": "Predicted"
+        })
+
+    # Combine historical + predictions
+    chart_data = []
+    for _, row in historical.iterrows():
+        chart_data.append({
+            "month": row["month"],
+            "sales": row["sales"],
+            "type": "Actual"
+        })
+    
+    chart_data.extend(predictions)
+
+    return {
+        "product": product,
+        "chart_data": chart_data,
+        "current_month": historical.iloc[-1]["month"] if len(historical) > 0 else None,
+        "last_actual_sales": historical.iloc[-1]["sales"] if len(historical) > 0 else 0,
+        "next_predicted_sales": predictions[0]["sales"] if len(predictions) > 0 else 0
+    }
