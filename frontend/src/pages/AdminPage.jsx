@@ -6,12 +6,6 @@ import AuditLogs from "../components/admin/AuditLogs";
 import ModelRunLogs from "../components/admin/ModelRunLogs";
 import "./AdminPage.css";
 
-const TABS = [
-    { key: "users", label: "👥 Users", component: <UserManagement /> },
-    { key: "audit", label: "📋 Audit Logs", component: <AuditLogs /> },
-    { key: "models", label: "📊 Model Logs", component: <ModelRunLogs /> },
-];
-
 function AdminPage() {
     const { currentUser } = useAppContext();
     const [activeTab, setActiveTab] = useState("users");
@@ -20,6 +14,12 @@ function AdminPage() {
     if (!currentUser || currentUser.role !== "admin") {
         return <Navigate to="/dashboard" replace />;
     }
+
+    const TABS = [
+        { key: "users", label: "👥 Users", component: <UserManagement /> },
+        { key: "audit", label: "📋 Audit Logs", component: <AuditLogs /> },
+        { key: "models", label: "📊 Model Logs", component: <ModelRunLogs /> },
+    ];
 
     const active = TABS.find((t) => t.key === activeTab);
 

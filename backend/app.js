@@ -360,10 +360,9 @@ app.put("/api/admin/users/:id", authenticateToken, requireAdmin, async (req, res
 app.get("/api/admin/logs", authenticateToken, requireAdmin, async (req, res) => {
   try {
     const limit = Math.min(parseInt(req.query.limit) || 100, 500);
-    const [rows] = await pool.execute(
+    const [rows] = await pool.query(
       `SELECT id, username, action, entity, details, ip_address, created_at
-       FROM audit_logs ORDER BY created_at DESC LIMIT ?`,
-      [limit]
+       FROM audit_logs ORDER BY created_at DESC LIMIT ${limit}`
     );
     res.json(rows);
   } catch (err) {
@@ -422,7 +421,7 @@ app.post("/api/admin/datasets", authenticateToken, async (req, res) => {
    ============================================================ */
 app.get("/api/admin/model-logs", authenticateToken, requireAdmin, async (req, res) => {
   try {
-    const [rows] = await pool.execute(
+    const [rows] = await pool.query(
       `SELECT ml.id, u.username AS triggered_by, ml.product, ml.forecast_horizon,
               ml.mse, ml.mae, ml.mape, ml.status, ml.error_message, ml.ran_at
        FROM model_run_logs ml
