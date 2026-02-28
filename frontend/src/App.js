@@ -8,7 +8,7 @@ import CSVUploadPage from "./pages/CSVUploadPage";
 import ManualPredictPage from "./pages/ManualPredictPage";
 import InventoryPage from "./pages/InventoryPage";
 import Login from "./pages/Login";
-import ComingSoon from "./pages/ComingSoon";
+import ReportsPage from "./pages/ReportsPage";
 
 
 
@@ -30,16 +30,8 @@ function App() {
             <Route path="/manual" element={<ManualPredictPage />} />
             <Route path="/inventory" element={<InventoryPage />} />
 
-            {/* Placeholder pages */}
-            <Route
-              path="/reports"
-              element={
-                <ComingSoon
-                  title="Reports"
-                  subtitle="Exportable PDF/Excel forecast summaries, product performance reports, and scheduled delivery coming soon."
-                />
-              }
-            />
+            {/* Reports */}
+            <Route path="/reports" element={<ReportsPage />} />
 
             {/* Legacy redirect: old /dashboard route kept for backwards compat */}
             <Route path="/forecast-history" element={<Navigate to="/dashboard" replace />} />

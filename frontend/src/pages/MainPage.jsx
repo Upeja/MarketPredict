@@ -3,6 +3,7 @@ import Dashboard from "../components/Dashboard";
 import CSVUpload from "../components/CSVUpload";
 import ManualPredictor from "../components/ManualPredictor";
 import InventoryRecommendations from "../components/InventoryRecommendations";
+import Reports from "../components/Reports";
 import "../styles/MainPage.css";
 
 function MainPage() {
@@ -41,6 +42,12 @@ function MainPage() {
             >
               📦 Inventory
             </button>
+            <button
+              className={`tab ${activeTab === "reports" ? "active" : ""}`}
+              onClick={() => setActiveTab("reports")}
+            >
+              📄 Reports
+            </button>
           </div>
         </div>
       </nav>
@@ -50,6 +57,7 @@ function MainPage() {
         {activeTab === "csv" && <CSVUpload />}
         {activeTab === "manual" && <ManualPredictor />}
         {activeTab === "inventory" && <InventoryRecommendations />}
+        {activeTab === "reports" && <Reports />}
       </main>
 
       <footer className="footer">

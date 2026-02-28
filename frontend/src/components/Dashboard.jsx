@@ -84,7 +84,7 @@ function Dashboard() {
       // Get chart data (historical + predictions)
       const chartRes = await axios.get(
         "http://127.0.0.1:8000/predict/chart",
-        { params: { product, history_months: 12, forecast_months: 3 } }
+        { params: { product, history_months: 24, forecast_months: 3 } }
       );
 
       if (chartRes.data.chart_data && chartRes.data.chart_data.length > 0) {
@@ -212,7 +212,7 @@ function Dashboard() {
               {/* Chart with Chart.js */}
               {chartData && (
                 <div className="chart-container">
-                  <h3>{selectedProduct} - Sales Trend (12 months history + 3 months forecast)</h3>
+                  <h3>{selectedProduct} - Sales Trend (24 months history + 3 months forecast)</h3>
                   <div className="chart-wrapper">
                     <Line
                       data={chartData}
