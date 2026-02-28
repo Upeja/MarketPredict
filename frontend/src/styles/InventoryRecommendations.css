@@ -1,0 +1,589 @@
+/* ============================================
+   INVENTORY RECOMMENDATIONS PAGE
+   Matches the Dashboard purple gradient theme
+   ============================================ */
+
+.inventory-container {
+  padding: 2.5rem 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  background: #f8f9fa;
+  min-height: 100vh;
+}
+
+.inventory-container h1 {
+  color: #2d3436;
+  margin-bottom: 2.5rem;
+  font-size: 2.8rem;
+  text-align: center;
+  font-weight: 800;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.8px;
+}
+
+/* ============================================
+   INPUTS CARD
+   ============================================ */
+.inv-inputs-card {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(102, 126, 234, 0.1);
+  margin-bottom: 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.inv-inputs-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.inv-inputs-card h2 {
+  margin: 0 0 2rem 0;
+  color: #2d3436;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.inv-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.inv-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.inv-form-group label {
+  font-weight: 700;
+  color: #5f6368;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.inv-form-group input,
+.inv-form-group select {
+  padding: 0.9rem 1.1rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 1rem;
+  color: #2d3436;
+  font-weight: 500;
+  background: white;
+  transition: all 0.25s ease;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.inv-form-group input:hover,
+.inv-form-group select:hover {
+  border-color: #667eea;
+}
+
+.inv-form-group input:focus,
+.inv-form-group select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+}
+
+.inv-form-group input.input-error {
+  border-color: #ff6b6b;
+  box-shadow: 0 0 0 4px rgba(255, 107, 107, 0.12);
+}
+
+.field-error {
+  font-size: 0.78rem;
+  color: #ff6b6b;
+  font-weight: 600;
+  margin-top: 0.1rem;
+}
+
+/* ============================================
+   GENERATE BUTTON
+   ============================================ */
+.inv-generate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 2.5rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+  letter-spacing: 0.3px;
+}
+
+.inv-generate-btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(102, 126, 234, 0.4);
+}
+
+.inv-generate-btn:active:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.inv-generate-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ============================================
+   LOADING / ERROR STATES
+   ============================================ */
+.inv-loading {
+  text-align: center;
+  padding: 2rem;
+  color: #667eea;
+  font-size: 1rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.08), rgba(118, 75, 162, 0.08));
+  border-radius: 12px;
+  border: 1px dashed rgba(102, 126, 234, 0.3);
+  margin-bottom: 2rem;
+}
+
+.inv-error-banner {
+  background: #fff5f5;
+  border: 1px solid #feb2b2;
+  color: #c0392b;
+  padding: 1rem 1.5rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 2rem;
+  border-left: 4px solid #e53e3e;
+}
+
+/* ============================================
+   RESULTS — 4 METRIC CARDS
+   ============================================ */
+.inv-results-section {
+  animation: fadeInUp 0.4s ease both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.inv-results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.inv-metric-card {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem 1.8rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(102, 126, 234, 0.1);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+}
+
+.inv-metric-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  transition: height 0.3s ease;
+}
+
+.inv-metric-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 50px rgba(102, 126, 234, 0.15);
+}
+
+.inv-metric-card:hover::before {
+  height: 6px;
+}
+
+.inv-metric-icon {
+  font-size: 2rem;
+  margin-bottom: 0.7rem;
+  display: block;
+}
+
+.inv-metric-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #5f6368;
+  margin-bottom: 1rem;
+}
+
+.inv-metric-value {
+  font-size: 2.8rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.1;
+  letter-spacing: -1px;
+}
+
+/* Risk badge overrides the gradient text */
+.inv-risk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.4rem;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  margin-top: 0.3rem;
+  -webkit-text-fill-color: initial;
+  /* override gradient */
+}
+
+.inv-risk-badge.safe {
+  background: rgba(81, 207, 102, 0.12);
+  color: #2f9e44;
+  border: 2px solid rgba(81, 207, 102, 0.35);
+}
+
+.inv-risk-badge.medium {
+  background: rgba(255, 193, 7, 0.12);
+  color: #b7791f;
+  border: 2px solid rgba(255, 193, 7, 0.35);
+}
+
+.inv-risk-badge.high {
+  background: rgba(255, 107, 107, 0.12);
+  color: #c0392b;
+  border: 2px solid rgba(255, 107, 107, 0.35);
+}
+
+/* ============================================
+   BAR CHART SECTION
+   ============================================ */
+.inv-chart-card {
+  background: white;
+  border-radius: 16px;
+  padding: 2.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(102, 126, 234, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.inv-chart-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.inv-chart-card h3 {
+  margin: 0 0 2rem 0;
+  color: #2d3436;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.inv-chart-wrapper {
+  height: 300px;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.03), rgba(118, 75, 162, 0.03));
+  border-radius: 12px;
+  padding: 1rem 0;
+}
+
+/* ============================================
+   REORDER POINT INFO
+   ============================================ */
+.inv-rop-info {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
+  border-radius: 12px;
+  padding: 1.2rem 1.8rem;
+  margin-bottom: 2.5rem;
+  border: 1px solid rgba(102, 126, 234, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.95rem;
+  color: #2d3436;
+  font-weight: 500;
+}
+
+.inv-rop-info strong {
+  color: #667eea;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+  .inventory-container {
+    padding: 1.5rem 1rem;
+  }
+
+  .inventory-container h1 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .inv-inputs-card {
+    padding: 1.5rem;
+  }
+
+  .inv-form-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .inv-results-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .inv-metric-value {
+    font-size: 2.2rem;
+  }
+
+  .inv-chart-card {
+    padding: 1.5rem;
+  }
+
+  .inv-chart-wrapper {
+    height: 240px;
+  }
+}
+
+@media (max-width: 480px) {
+  .inventory-container h1 {
+    font-size: 1.6rem;
+  }
+
+  .inv-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .inv-results-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .inv-generate-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ============================================
+   SENSITIVITY ANALYSIS CARD
+   ============================================ */
+.inv-sensitivity-card {
+  background: white;
+  border-radius: 16px;
+  padding: 2.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(102, 126, 234, 0.1);
+  margin-top: 2rem;
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 0.4s ease both;
+  animation-delay: 0.1s;
+}
+
+.inv-sensitivity-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+.inv-sensitivity-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.inv-sensitivity-icon {
+  font-size: 2rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.inv-sensitivity-header h3 {
+  margin: 0 0 0.3rem 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #2d3436;
+  letter-spacing: -0.3px;
+}
+
+.inv-sensitivity-subtitle {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #5f6368;
+  font-weight: 500;
+}
+
+/* ── Table ── */
+.inv-sensitivity-table-wrapper {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(102, 126, 234, 0.15);
+  margin-bottom: 1.5rem;
+}
+
+.inv-sensitivity-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  min-width: 380px;
+}
+
+.inv-sensitivity-table thead tr {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
+}
+
+.inv-sensitivity-table th {
+  padding: 1rem 1.4rem;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+  color: #5f6368;
+  white-space: nowrap;
+}
+
+.inv-sensitivity-table td {
+  padding: 1.05rem 1.4rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  color: #2d3436;
+  vertical-align: middle;
+}
+
+.inv-sens-row-active {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.06) 0%, rgba(118, 75, 162, 0.04) 100%);
+}
+
+.inv-sens-row-active td {
+  border-top-color: rgba(102, 126, 234, 0.15);
+}
+
+.inv-sensitivity-table tbody tr:hover {
+  background: rgba(102, 126, 234, 0.04);
+}
+
+/* Service level badge */
+.inv-sens-sl-badge {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-right: 0.5rem;
+}
+
+.inv-sens-selected-tag {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  background: rgba(102, 126, 234, 0.12);
+  color: #667eea;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border: 1px solid rgba(102, 126, 234, 0.3);
+  vertical-align: middle;
+}
+
+.inv-sens-mono {
+  font-family: 'Courier New', monospace;
+  font-weight: 600;
+  color: #5f6368;
+}
+
+.inv-sens-num {
+  font-weight: 700;
+  color: #2d3436;
+}
+
+/* ── Insight Text ── */
+.inv-sensitivity-insight {
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.06) 0%, rgba(118, 75, 162, 0.06) 100%);
+  border: 1px solid rgba(102, 126, 234, 0.18);
+  border-radius: 10px;
+  padding: 1.1rem 1.4rem;
+  font-size: 0.92rem;
+  color: #2d3436;
+  line-height: 1.6;
+}
+
+.inv-insight-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.inv-insight-highlight {
+  color: #764ba2;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@media (max-width: 768px) {
+  .inv-sensitivity-card {
+    padding: 1.5rem;
+  }
+
+  .inv-sensitivity-table th,
+  .inv-sensitivity-table td {
+    padding: 0.8rem 1rem;
+  }
+}

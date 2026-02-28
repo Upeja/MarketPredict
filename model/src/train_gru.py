@@ -100,4 +100,4 @@ for product in products:
 
     print(f"[OK] Saved model & scaler for {product}")
 
-print("\n✅ All product models trained successfully")
+print("\n[DONE] All product models trained successfully")

@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import Dashboard from "../components/Dashboard";
 import CSVUpload from "../components/CSVUpload";
 import ManualPredictor from "../components/ManualPredictor";
+import InventoryRecommendations from "../components/InventoryRecommendations";
 import "../styles/MainPage.css";
 
 function MainPage() {
@@ -34,6 +35,12 @@ function MainPage() {
             >
               Manual Predict
             </button>
+            <button
+              className={`tab ${activeTab === "inventory" ? "active" : ""}`}
+              onClick={() => setActiveTab("inventory")}
+            >
+              📦 Inventory
+            </button>
           </div>
         </div>
       </nav>
@@ -42,6 +49,7 @@ function MainPage() {
         {activeTab === "dashboard" && <Dashboard />}
         {activeTab === "csv" && <CSVUpload />}
         {activeTab === "manual" && <ManualPredictor />}
+        {activeTab === "inventory" && <InventoryRecommendations />}
       </main>
 
       <footer className="footer">

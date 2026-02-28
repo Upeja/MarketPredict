@@ -1,0 +1,25 @@
+/* ============================================================
+   PAGE CONTAINER — consistent layout for every page
+   ============================================================ */
+.page-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 2rem 3rem;
+    min-height: calc(100vh - 64px);
+}
+
+.page-container.no-pad {
+    padding: 0;
+}
+
+@media (max-width: 768px) {
+    .page-container {
+        padding: 1.5rem 1rem 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-container {
+        padding: 1rem 0.75rem 1.5rem;
+    }
+}

@@ -2,10 +2,10 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import "../styles/ManualPredictor.css";
 
-function ManualPredictor() {
+function ManualPredictor({ initialProduct, onPredictSuccess }) {
   const [products, setProducts] = useState([]);
   const [formData, setFormData] = useState({
-    product: "",
+    product: initialProduct || "",
     last_sales: "",
     trend: "",
     seasonality: "",
@@ -13,6 +13,13 @@ function ManualPredictor() {
   const [prediction, setPrediction] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  // Sync initialProduct into form when it changes (e.g. user changes global selector)
+  useEffect(() => {
+    if (initialProduct) {
+      setFormData((prev) => ({ ...prev, product: initialProduct }));
+    }
+  }, [initialProduct]);
 
   useEffect(() => {
     // Get available products from summary endpoint
@@ -62,6 +69,8 @@ function ManualPredictor() {
       );
 
       setPrediction(response.data);
+      // Notify parent page to update global data source
+      if (onPredictSuccess) onPredictSuccess();
     } catch (err) {
       setError(
         err.response?.data?.detail || "Error generating prediction"

@@ -11,6 +11,7 @@ import {
   Tooltip,
   Legend,
 } from "chart.js";
+import { useAppContext } from "../context/AppContext";
 import "../styles/Dashboard.css";
 
 ChartJS.register(
@@ -24,9 +25,9 @@ ChartJS.register(
 );
 
 function Dashboard() {
+  const { selectedProduct, setSelectedProduct, setLastUpdated } = useAppContext();
   const [summary, setSummary] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [selectedProduct, setSelectedProduct] = useState("");
   const [prediction, setPrediction] = useState(null);
   const [chartData, setChartData] = useState(null);
   const [productLoading, setProductLoading] = useState(false);
@@ -43,6 +44,10 @@ function Dashboard() {
       setSummary(response.data);
       if (response.data.available_products?.length > 0) {
         setSelectedProduct(response.data.available_products[0]);
+      }
+      // Update global last updated
+      if (response.data.last_updated) {
+        setLastUpdated(response.data.last_updated.substring(0, 7));
       }
     } catch (err) {
       console.error("Failed to load summary:", err);
@@ -81,7 +86,7 @@ function Dashboard() {
         "http://127.0.0.1:8000/predict/chart",
         { params: { product, history_months: 12, forecast_months: 3 } }
       );
-      
+
       if (chartRes.data.chart_data && chartRes.data.chart_data.length > 0) {
         // Prepare data for Chart.js
         const months = chartRes.data.chart_data.map(d => d.month);
@@ -93,7 +98,7 @@ function Dashboard() {
           datasets: [
             {
               label: "Actual Sales",
-              data: chartRes.data.chart_data.map((d, idx) => 
+              data: chartRes.data.chart_data.map((d, idx) =>
                 d.type === "Actual" ? d.sales : null
               ),
               borderColor: "#667eea",
@@ -108,7 +113,7 @@ function Dashboard() {
             },
             {
               label: "Predicted Sales",
-              data: chartRes.data.chart_data.map((d, idx) => 
+              data: chartRes.data.chart_data.map((d, idx) =>
                 d.type === "Predicted" ? d.sales : null
               ),
               borderColor: "#82ca9d",

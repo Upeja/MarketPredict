@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import axios from "axios";
 import "../styles/CSVUpload.css";
 
-function CSVUpload() {
+function CSVUpload({ onUploadSuccess }) {
   const [file, setFile] = useState(null);
   const [loading, setLoading] = useState(false);
   const [results, setResults] = useState(null);
@@ -46,10 +46,12 @@ function CSVUpload() {
 
       setResults(response.data);
       setFile(null);
+      // Notify parent page so it can update global state
+      if (onUploadSuccess) onUploadSuccess();
     } catch (err) {
       setError(
         err.response?.data?.detail ||
-          "Error processing CSV. Please check the format."
+        "Error processing CSV. Please check the format."
       );
     } finally {
       setLoading(false);
@@ -91,13 +93,13 @@ function CSVUpload() {
       {results && (
         <div className="results-container">
           <h3>Prediction Results</h3>
-          
+
           {results.data_appended && (
             <div className="success-message">
               ✓ {results.message}
             </div>
           )}
-          
+
           <div className="results-table">
             <table>
               <thead>

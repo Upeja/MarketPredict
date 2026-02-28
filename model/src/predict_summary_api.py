@@ -5,6 +5,7 @@ import numpy as np
 from tensorflow.keras.models import load_model
 import joblib
 import re
+from .utils.analytics_store import load_store
 
 router = APIRouter(prefix="/predict", tags=["Analytics"])
 
@@ -68,13 +69,31 @@ def prediction_summary():
         # Calculate average prediction
         avg_prediction = latest_data["value"].mean()
         
+        # Pull last_retrained / dataset_size from analytics store (if available)
+        analytics_store = load_store()
+        last_retrained = None
+        dataset_size   = None
+        if analytics_store:
+            # Pick the most-recently-retrained product entry
+            try:
+                latest_entry = max(
+                    analytics_store.values(),
+                    key=lambda e: e.get("last_retrained", ""),
+                )
+                last_retrained = latest_entry.get("last_retrained")
+                dataset_size   = latest_entry.get("dataset_size")
+            except (ValueError, AttributeError):
+                pass
+
         return {
             "available_products": products,
             "total_products": len(products),
             "average_prediction": round(float(avg_prediction), 2) if not pd.isna(avg_prediction) else 0,
             "last_updated": latest_month.strftime("%Y-%m-%d"),
             "latest_month": latest_month.strftime("%Y-%m"),
-            "product_count": len(latest_data)
+            "product_count": len(latest_data),
+            "last_retrained": last_retrained,
+            "dataset_size": dataset_size,
         }
         
     except Exception as e:
