@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
+import { useToast } from "../context/ToastContext";
 import "../styles/CSVUpload.css";
 
 function CSVUpload({ onUploadSuccess }) {
@@ -7,6 +8,7 @@ function CSVUpload({ onUploadSuccess }) {
   const [loading, setLoading] = useState(false);
   const [results, setResults] = useState(null);
   const [error, setError] = useState("");
+  const { showToast } = useToast();
 
   const handleFileChange = (e) => {
     const selectedFile = e.target.files[0];
@@ -46,13 +48,13 @@ function CSVUpload({ onUploadSuccess }) {
 
       setResults(response.data);
       setFile(null);
+      showToast("CSV uploaded and predictions generated successfully!", "success");
       // Notify parent page so it can update global state
       if (onUploadSuccess) onUploadSuccess();
     } catch (err) {
-      setError(
-        err.response?.data?.detail ||
-        "Error processing CSV. Please check the format."
-      );
+      const errMsg = err.response?.data?.detail || "Error processing CSV. Please check the format.";
+      setError(errMsg);
+      showToast(errMsg, "error");
     } finally {
       setLoading(false);
     }

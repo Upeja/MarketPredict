@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React from "react";
 import { NavLink } from "react-router-dom";
+import { useAppContext } from "../context/AppContext";
 import "./AppLayout.css";
 
 const NAV_ITEMS = [
@@ -11,6 +12,8 @@ const NAV_ITEMS = [
 ];
 
 function Sidebar({ mobileOpen, onClose }) {
+    const { currentUser } = useAppContext();
+
     return (
         <>
             {/* Mobile overlay */}
@@ -50,6 +53,26 @@ function Sidebar({ mobileOpen, onClose }) {
                         </NavLink>
                     ))}
                 </nav>
+
+                {/* ── Admin section (admin role only) ── */}
+                {currentUser?.role === "admin" && (
+                    <>
+                        <div className="sidebar-divider" />
+                        <p className="sidebar-section-label">ADMINISTRATION</p>
+                        <nav className="sidebar-nav">
+                            <NavLink
+                                to="/admin"
+                                onClick={onClose}
+                                className={({ isActive }) =>
+                                    `sidebar-nav-item admin-nav-item ${isActive ? "active" : ""}`
+                                }
+                            >
+                                <span className="sidebar-nav-icon">⚙️</span>
+                                <span className="sidebar-nav-label">Admin Panel</span>
+                            </NavLink>
+                        </nav>
+                    </>
+                )}
 
                 {/* ── Footer ── */}
                 <div className="sidebar-footer">

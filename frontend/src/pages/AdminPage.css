@@ -1,0 +1,114 @@
+/* ============================================================
+   Admin Page Styles
+   ============================================================ */
+.admin-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+
+/* Header */
+.admin-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 1.75rem 2rem 0;
+}
+
+.admin-header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.25rem;
+}
+
+.admin-title {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.4px;
+}
+
+.admin-subtitle {
+    margin: 0.2rem 0 0;
+    font-size: 0.87rem;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.admin-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 20px;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.82rem;
+    color: #fff;
+}
+
+/* Tabs */
+.admin-tabs {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.admin-tab {
+    padding: 0.65rem 1.3rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    border-radius: 8px 8px 0 0;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.admin-tab:hover {
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+}
+
+.admin-tab.active {
+    background: white;
+    color: #667eea;
+    font-weight: 700;
+}
+
+/* Content */
+.admin-content {
+    flex: 1;
+    padding: 1.75rem 2rem;
+    background: #f5f7fa;
+}
+
+.admin-panel {
+    background: white;
+    border-radius: 14px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+    min-height: 400px;
+}
+
+@media (max-width: 768px) {
+    .admin-header {
+        padding: 1.25rem 1rem 0;
+    }
+
+    .admin-header-inner {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .admin-content {
+        padding: 1rem;
+    }
+
+    .admin-tabs {
+        overflow-x: auto;
+    }
+
+    .admin-tab {
+        white-space: nowrap;
+    }
+}

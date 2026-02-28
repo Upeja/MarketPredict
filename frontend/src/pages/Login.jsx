@@ -1,69 +1,116 @@
 import React, { useState } from "react";
+import { useAppContext } from "../context/AppContext";
+import { useToast } from "../context/ToastContext";
 import axios from "axios";
+import "./Login.css";
 
 function Login() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const { login } = useAppContext();
+  const { showToast } = useToast();
 
   const handleLogin = async (e) => {
     e.preventDefault();
     setError("");
 
+    if (!username.trim() || !password) {
+      setError("Please enter both username and password.");
+      return;
+    }
+
+    setLoading(true);
     try {
-      const res = await axios.post("http://127.0.0.1:5000/api/login", {
-        username,
-        password,
-      });
-
-      // ✅ SAVE TOKEN
-      localStorage.setItem("token", res.data.token);
-localStorage.setItem("role", res.data.user.role);
-
-      // redirect
+      const res = await axios.post("http://127.0.0.1:5000/api/login", { username, password });
+      login(res.data.token, res.data.user);
+      showToast(`Welcome back, ${res.data.user.username}!`, "success");
       window.location.href = "/dashboard";
     } catch (err) {
-      setError("Invalid username or password");
+      const msg = err.response?.data?.message || "Invalid username or password.";
+      setError(msg);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <div style={{ maxWidth: 400, margin: "100px auto" }}>
-      <h2>Login</h2>
+    <div className="login-page">
+      {/* Background decorative blobs */}
+      <div className="login-blob login-blob-1" />
+      <div className="login-blob login-blob-2" />
 
-      {error && <p style={{ color: "red" }}>{error}</p>}
+      <div className="login-card">
+        {/* Brand header */}
+        <div className="login-brand">
+          <div className="login-brand-icon">📈</div>
+          <h1 className="login-brand-name">MarketPredict</h1>
+          <p className="login-brand-sub">Sales Forecasting Platform</p>
+        </div>
 
-      <form onSubmit={handleLogin}>
-        <input
-          placeholder="Username"
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
-          style={input}
-        />
+        <div className="login-divider" />
 
-        <input
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          style={input}
-        />
+        <h2 className="login-title">Sign In</h2>
+        <p className="login-subtitle">Access your forecasting dashboard</p>
 
-        <button style={button}>Login</button>
-      </form>
+        {error && (
+          <div className="login-error">
+            <span>⚠️</span>
+            <span>{error}</span>
+          </div>
+        )}
+
+        <form onSubmit={handleLogin} className="login-form">
+          <div className="login-field">
+            <label className="login-label">Username</label>
+            <div className="login-input-wrap">
+              <span className="login-input-icon">👤</span>
+              <input
+                className="login-input"
+                placeholder="Enter your username"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                autoComplete="username"
+                disabled={loading}
+              />
+            </div>
+          </div>
+
+          <div className="login-field">
+            <label className="login-label">Password</label>
+            <div className="login-input-wrap">
+              <span className="login-input-icon">🔒</span>
+              <input
+                className="login-input"
+                type="password"
+                placeholder="Enter your password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                autoComplete="current-password"
+                disabled={loading}
+              />
+            </div>
+          </div>
+
+          <button type="submit" className="login-btn" disabled={loading}>
+            {loading ? (
+              <>
+                <span className="login-spinner" />
+                Signing in…
+              </>
+            ) : (
+              "Sign In →"
+            )}
+          </button>
+        </form>
+
+        <p className="login-footer">
+          Lanka Leather Leader · Internal Portal
+        </p>
+      </div>
     </div>
   );
 }
-
-const input = {
-  width: "100%",
-  padding: 10,
-  marginBottom: 10,
-};
-
-const button = {
-  width: "100%",
-  padding: 10,
-};
 
 export default Login;

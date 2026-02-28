@@ -3,14 +3,13 @@ import { useLocation } from "react-router-dom";
 import { useAppContext } from "../context/AppContext";
 import "./HeaderBar.css";
 
-// Maps route path → human-readable page title
 const PAGE_TITLES = {
     "/dashboard": "Dashboard",
     "/upload": "CSV Upload",
     "/manual": "Manual Predict",
     "/inventory": "Inventory",
-    "/analytics": "Model Analytics",
     "/reports": "Reports",
+    "/admin": "Admin Panel",
 };
 
 const DATA_SOURCE_META = {
@@ -28,6 +27,8 @@ function HeaderBar() {
         setSelectedProduct,
         lastUpdated,
         dataSource,
+        currentUser,
+        logout,
     } = useAppContext();
 
     const pageTitle = PAGE_TITLES[location.pathname] ?? "MarketPredict";
@@ -62,18 +63,14 @@ function HeaderBar() {
                     )}
                 </div>
 
-                {/* Divider */}
                 <div className="header-divider" />
 
                 {/* Last Updated */}
                 <div className="header-meta-item">
                     <span className="header-meta-label">Last Updated</span>
-                    <span className="header-meta-value">
-                        {lastUpdated ?? "Not Available"}
-                    </span>
+                    <span className="header-meta-value">{lastUpdated ?? "N/A"}</span>
                 </div>
 
-                {/* Divider */}
                 <div className="header-divider" />
 
                 {/* Data Source badge */}
@@ -83,6 +80,26 @@ function HeaderBar() {
                         {dsMeta.icon} {dataSource}
                     </span>
                 </div>
+
+                <div className="header-divider" />
+
+                {/* User info + logout */}
+                {currentUser && (
+                    <div className="header-user">
+                        <div className="header-user-avatar">
+                            {currentUser.username.charAt(0).toUpperCase()}
+                        </div>
+                        <div className="header-user-info">
+                            <span className="header-user-name">{currentUser.username}</span>
+                            <span className={`header-user-role ${currentUser.role}`}>
+                                {currentUser.role === "admin" ? "👑 Admin" : "🧑 Staff"}
+                            </span>
+                        </div>
+                        <button className="header-logout-btn" onClick={logout} title="Sign out">
+                            ⬡ Logout
+                        </button>
+                    </div>
+                )}
             </div>
         </header>
     );

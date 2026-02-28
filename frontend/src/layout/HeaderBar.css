@@ -172,3 +172,69 @@
         display: none;
     }
 }
+
+/* ── User info + logout ── */
+.header-user {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.header-user-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.header-user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.05rem;
+}
+
+.header-user-name {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #2d3436;
+    white-space: nowrap;
+}
+
+.header-user-role {
+    font-size: 0.7rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.header-user-role.admin {
+    color: #764ba2;
+}
+
+.header-user-role.staff {
+    color: #667eea;
+}
+
+.header-logout-btn {
+    padding: 0.35rem 0.8rem;
+    background: rgba(239, 68, 68, 0.08);
+    border: 1.5px solid rgba(239, 68, 68, 0.3);
+    border-radius: 8px;
+    color: #dc2626;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.header-logout-btn:hover {
+    background: rgba(239, 68, 68, 0.15);
+    border-color: #dc2626;
+}
