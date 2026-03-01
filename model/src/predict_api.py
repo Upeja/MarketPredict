@@ -5,6 +5,7 @@ from tensorflow.keras.models import load_model
 import joblib
 from pathlib import Path
 import re
+from statsmodels.tsa.seasonal import seasonal_decompose
 
 router = APIRouter(prefix="/predict", tags=["Predict"])
 
@@ -263,4 +264,50 @@ def get_chart_data(product: str, history_months: int = 12, forecast_months: int 
         "current_month": historical.iloc[-1]["month"] if len(historical) > 0 else None,
         "last_actual_sales": historical.iloc[-1]["sales"] if len(historical) > 0 else 0,
         "next_predicted_sales": predictions[0]["sales"] if len(predictions) > 0 else 0
+    }
+
+@router.get("/decomposition")
+def get_decomposition(product: str):
+    """
+    Returns time-series seasonal decomposition (Trend, Seasonal, Residual)
+    for a given product.
+    """
+    df = pd.read_csv(DATA)
+    df["month"] = pd.to_datetime(df["month"])
+    
+    df_p = df[df["product"] == product].sort_values("month")
+    
+    if len(df_p) < 14:
+        raise HTTPException(status_code=400, detail="Not enough data for decomposition (need at least 14 months)")
+    
+    # Set month as index for statsmodels
+    df_ts = df_p.set_index("month")
+    
+    # Perform additive decomposition, period=12 for yearly seasonality on monthly data
+    result = seasonal_decompose(df_ts["value"], model="additive", period=12)
+    
+    # Get components
+    trend = result.trend
+    seasonal = result.seasonal
+    resid = result.resid
+    
+    # Handle NaNs from moving averages
+    if trend.isna().any():
+        trend = trend.bfill().ffill()
+    if resid.isna().any():
+        resid = resid.fillna(0)
+    
+    response = []
+    for date, act, t, s, r in zip(df_ts.index, df_ts["value"], trend, seasonal, resid):
+        response.append({
+            "month": date.strftime("%Y-%m"),
+            "actual": round(float(act), 2),
+            "trend": round(float(t), 2) if not pd.isna(t) else None,
+            "seasonal": round(float(s), 2) if not pd.isna(s) else None,
+            "residual": round(float(r), 2) if not pd.isna(r) else None
+        })
+        
+    return {
+        "product": product,
+        "decomposition": response
     }

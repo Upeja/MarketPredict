@@ -11,6 +11,15 @@ import {
   Tooltip,
   Legend,
 } from "chart.js";
+import {
+  LineChart,
+  Line as RechartsLine,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip as RechartsTooltip,
+  ResponsiveContainer
+} from "recharts";
 import { useAppContext } from "../context/AppContext";
 import "../styles/Dashboard.css";
 
@@ -30,6 +39,7 @@ function Dashboard() {
   const [loading, setLoading] = useState(true);
   const [prediction, setPrediction] = useState(null);
   const [chartData, setChartData] = useState(null);
+  const [decompData, setDecompData] = useState(null);
   const [productLoading, setProductLoading] = useState(false);
 
   useEffect(() => {
@@ -72,6 +82,7 @@ function Dashboard() {
     setProductLoading(true);
     setPrediction(null);
     setChartData(null);
+    setDecompData(null);
 
     try {
       // Get next month prediction
@@ -131,6 +142,17 @@ function Dashboard() {
         };
 
         setChartData(chartConfig);
+      }
+
+      // Get seasonal decomposition data
+      try {
+        const decompRes = await axios.get(
+          "http://127.0.0.1:8000/predict/decomposition",
+          { params: { product } }
+        );
+        setDecompData(decompRes.data.decomposition);
+      } catch (err) {
+        console.error("Failed to load decomposition data:", err);
       }
     } catch (err) {
       console.error("Failed to load product data:", err);
@@ -273,6 +295,28 @@ function Dashboard() {
                         }
                       }}
                     />
+                  </div>
+                </div>
+              )}
+
+              {/* Seasonal Decomposition */}
+              {decompData && decompData.length > 0 && (
+                <div className="chart-container" style={{ marginTop: '30px' }}>
+                  <h3>Seasonality Analysis</h3>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', marginTop: '15px' }}>
+                    {/* Seasonality Chart */}
+                    <div className="decomp-chart-card">
+                      <h4 style={{ marginBottom: '10px', color: '#a0aec0' }}>Seasonal Component</h4>
+                      <ResponsiveContainer width="100%" height={200}>
+                        <LineChart data={decompData}>
+                          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(255,255,255,0.05)" />
+                          <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#a0aec0' }} minTickGap={30} tickLine={false} axisLine={false} />
+                          <YAxis tick={{ fontSize: 11, fill: '#a0aec0' }} width={40} tickLine={false} axisLine={false} />
+                          <RechartsTooltip contentStyle={{ backgroundColor: '#1a202c', borderColor: '#2d3748', color: '#fff', borderRadius: '8px' }} itemStyle={{ color: '#ed64a6' }} />
+                          <RechartsLine type="monotone" dataKey="seasonal" stroke="#ed64a6" strokeWidth={3} dot={false} activeDot={{ r: 5 }} isAnimationActive={false} />
+                        </LineChart>
+                      </ResponsiveContainer>
+                    </div>
                   </div>
                 </div>
               )}
