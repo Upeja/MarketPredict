@@ -26,10 +26,10 @@ function AuditLogs() {
     useEffect(() => { fetchLogs(); }, [fetchLogs]);
 
     const ACTION_COLORS = {
-        LOGIN: { bg: "#eff6ff", color: "#1d4ed8" },
+        LOGIN: { bg: "rgba(201,169,110,0.10)", color: "#A07840" },
         SAVE_FORECAST: { bg: "#f0fdf4", color: "#166534" },
-        CREATE_USER: { bg: "#fdf4ff", color: "#7e22ce" },
-        UPDATE_USER: { bg: "#fff7ed", color: "#c2410c" },
+        CREATE_USER: { bg: "rgba(201,169,110,0.14)", color: "#8C6430" },
+        UPDATE_USER: { bg: "rgba(201,169,110,0.08)", color: "#C9A96E" },
         UPLOAD_DATASET: { bg: "#f0f9ff", color: "#0369a1" },
     };
 
@@ -46,9 +46,9 @@ function AuditLogs() {
                         placeholder="Filter by user or action…"
                         value={filter}
                         onChange={(e) => setFilter(e.target.value)}
-                        style={{ padding: "0.45rem 0.8rem", border: "1.5px solid #e0e0e0", borderRadius: "8px", fontSize: "0.875rem", width: "220px" }}
+                        style={{ padding: "0.45rem 0.8rem", border: "1.5px solid rgba(201,169,110,0.25)", borderRadius: "8px", fontSize: "0.875rem", width: "220px", fontFamily: "'Inter', sans-serif" }}
                     />
-                    <button onClick={fetchLogs} style={{ padding: "0.45rem 0.9rem", background: "#667eea", color: "#fff", border: "none", borderRadius: "8px", cursor: "pointer", fontSize: "0.875rem", fontWeight: 600 }}>
+                    <button onClick={fetchLogs} style={{ padding: "0.45rem 0.9rem", background: "#A07840", color: "#fff", border: "none", borderRadius: "8px", cursor: "pointer", fontSize: "0.875rem", fontWeight: 600, fontFamily: "'Inter', sans-serif" }}>
                         ↻ Refresh
                     </button>
                 </div>
@@ -62,7 +62,7 @@ function AuditLogs() {
                 <div style={{ overflowX: "auto" }}>
                     <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.875rem" }}>
                         <thead>
-                            <tr style={{ background: "#f8f9fa" }}>
+                            <tr style={{ background: "rgba(201,169,110,0.06)" }}>
                                 {["Time", "User", "Action", "Entity", "IP Address"].map((h) => (
                                     <th key={h} style={{ padding: "0.65rem 1rem", textAlign: "left", fontSize: "0.72rem", fontWeight: 700, color: "#5f6368", textTransform: "uppercase", letterSpacing: "0.5px", whiteSpace: "nowrap" }}>{h}</th>
                                 ))}

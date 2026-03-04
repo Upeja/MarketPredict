@@ -1,5 +1,6 @@
 /* ============================================================
-   HEADER BAR
+   HEADER BAR — Lanka Leather Leader Brand
+   Clean white header with gold accents
    ============================================================ */
 .header-bar {
     display: flex;
@@ -7,9 +8,9 @@
     justify-content: space-between;
     padding: 0 2rem;
     height: 64px;
-    background: white;
-    border-bottom: 1px solid rgba(102, 126, 234, 0.12);
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+    background: var(--ll-surface);
+    border-bottom: 1px solid rgba(201, 169, 110, 0.18);
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
     gap: 1rem;
     flex-wrap: wrap;
 }
@@ -24,25 +25,38 @@
 
 .header-page-title {
     margin: 0;
-    font-size: 1.35rem;
-    font-weight: 700;
-    color: #2d3436;
-    letter-spacing: -0.4px;
+    font-family: 'Outfit', 'Inter', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--ll-charcoal);
+    letter-spacing: -0.3px;
     white-space: nowrap;
+    position: relative;
+}
+
+.header-page-title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 28px;
+    height: 2.5px;
+    background: var(--ll-gradient);
+    border-radius: 2px;
 }
 
 /* ── Right side ── */
 .header-right {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 0.85rem;
     flex-wrap: wrap;
 }
 
 .header-divider {
     width: 1px;
-    height: 28px;
-    background: #e0e0e0;
+    height: 26px;
+    background: rgba(201, 169, 110, 0.2);
     flex-shrink: 0;
 }
 
@@ -50,41 +64,42 @@
 .header-control {
     display: flex;
     align-items: center;
-    gap: 0.55rem;
+    gap: 0.5rem;
 }
 
 .header-control-label {
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1.2px;
-    color: #5f6368;
+    color: var(--ll-text-muted);
     white-space: nowrap;
 }
 
 .header-product-select {
-    padding: 0.4rem 0.9rem;
-    border: 2px solid #e0e0e0;
-    border-radius: 8px;
-    font-size: 0.88rem;
+    padding: 0.38rem 0.85rem;
+    border: 1.5px solid rgba(201, 169, 110, 0.25);
+    border-radius: var(--ll-radius-sm);
+    font-size: 0.875rem;
     font-weight: 600;
-    color: #2d3436;
-    background: white;
+    color: var(--ll-text);
+    background: var(--ll-surface);
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: var(--ll-transition);
     max-width: 200px;
+    font-family: 'Inter', sans-serif;
 }
 
 .header-product-select:hover,
 .header-product-select:focus {
-    border-color: #667eea;
+    border-color: var(--ll-gold);
     outline: none;
-    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.12);
+    box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.14);
 }
 
 .header-loading {
     font-size: 0.82rem;
-    color: #aaa;
+    color: var(--ll-text-light);
     font-style: italic;
 }
 
@@ -97,17 +112,17 @@
 }
 
 .header-meta-label {
-    font-size: 0.65rem;
+    font-size: 0.62rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1.2px;
-    color: #9aa0a6;
+    color: var(--ll-text-light);
 }
 
 .header-meta-value {
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-weight: 600;
-    color: #2d3436;
+    color: var(--ll-text);
     white-space: nowrap;
 }
 
@@ -118,34 +133,33 @@
     gap: 0.3rem;
     padding: 0.2rem 0.65rem;
     border-radius: 20px;
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     font-weight: 700;
     white-space: nowrap;
 }
 
 .ds-csv {
-    background: rgba(102, 126, 234, 0.1);
-    color: #667eea;
-    border: 1px solid rgba(102, 126, 234, 0.25);
+    background: rgba(201, 169, 110, 0.1);
+    color: var(--ll-gold-dark);
+    border: 1px solid rgba(201, 169, 110, 0.28);
 }
 
 .ds-manual {
-    background: rgba(118, 75, 162, 0.1);
-    color: #764ba2;
-    border: 1px solid rgba(118, 75, 162, 0.25);
+    background: rgba(160, 120, 64, 0.1);
+    color: #8C6430;
+    border: 1px solid rgba(160, 120, 64, 0.25);
 }
 
 .ds-pos {
-    background: rgba(81, 207, 102, 0.1);
-    color: #2f9e44;
-    border: 1px solid rgba(81, 207, 102, 0.25);
+    background: rgba(47, 158, 68, 0.1);
+    color: var(--ll-success);
+    border: 1px solid rgba(47, 158, 68, 0.22);
 }
 
 /* ── Responsive ── */
 @media (max-width: 900px) {
     .header-bar {
         padding: 0.6rem 1rem 0.6rem 4rem;
-        /* room for hamburger */
         height: auto;
         gap: 0.6rem;
     }
@@ -159,7 +173,7 @@
     }
 
     .header-page-title {
-        font-size: 1.1rem;
+        font-size: 1.05rem;
     }
 
     .header-product-select {
@@ -184,14 +198,16 @@
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #667eea, #764ba2);
-    color: #fff;
+    background: var(--ll-gradient);
+    color: var(--ll-black);
     font-size: 0.85rem;
     font-weight: 800;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(201, 169, 110, 0.35);
+    font-family: 'Outfit', sans-serif;
 }
 
 .header-user-info {
@@ -203,38 +219,40 @@
 .header-user-name {
     font-size: 0.85rem;
     font-weight: 700;
-    color: #2d3436;
+    color: var(--ll-text);
     white-space: nowrap;
 }
 
 .header-user-role {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     font-weight: 600;
     white-space: nowrap;
 }
 
 .header-user-role.admin {
-    color: #764ba2;
+    color: var(--ll-gold-dark);
 }
 
 .header-user-role.staff {
-    color: #667eea;
+    color: var(--ll-gold);
 }
 
 .header-logout-btn {
-    padding: 0.35rem 0.8rem;
-    background: rgba(239, 68, 68, 0.08);
-    border: 1.5px solid rgba(239, 68, 68, 0.3);
-    border-radius: 8px;
-    color: #dc2626;
-    font-size: 0.78rem;
+    padding: 0.32rem 0.75rem;
+    background: var(--ll-danger-bg);
+    border: 1.5px solid rgba(220, 38, 38, 0.25);
+    border-radius: var(--ll-radius-sm);
+    color: var(--ll-danger);
+    font-size: 0.76rem;
     font-weight: 700;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: var(--ll-transition);
     white-space: nowrap;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.2px;
 }
 
 .header-logout-btn:hover {
-    background: rgba(239, 68, 68, 0.15);
-    border-color: #dc2626;
+    background: rgba(220, 38, 38, 0.14);
+    border-color: var(--ll-danger);
 }

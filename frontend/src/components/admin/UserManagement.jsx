@@ -61,7 +61,7 @@ function UserManagement() {
         <div>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.25rem" }}>
                 <h3 style={{ margin: 0, fontSize: "1rem", color: "#2d3436" }}>User Accounts ({users.length})</h3>
-                <button onClick={() => setShowForm((v) => !v)} style={btnStyle("#667eea")}>
+                <button onClick={() => setShowForm((v) => !v)} style={btnStyle("#A07840")}>
                     {showForm ? "✕ Cancel" : "+ Add User"}
                 </button>
             </div>
@@ -99,7 +99,7 @@ function UserManagement() {
                 <div style={{ overflowX: "auto" }}>
                     <table style={tableStyle}>
                         <thead>
-                            <tr style={{ background: "#f8f9fa" }}>
+                            <tr style={{ background: "rgba(201,169,110,0.06)" }}>
                                 {["ID", "Username", "Role", "Status", "Created", "Actions"].map((h) => (
                                     <th key={h} style={thStyle}>{h}</th>
                                 ))}
@@ -136,25 +136,27 @@ function UserManagement() {
     );
 }
 
-/* ── Shared inline styles ── */
+/* ── Shared inline styles — Lanka Leather Brand ── */
 const btnStyle = (color) => ({
-    padding: "0.5rem 1.1rem", background: color, color: "#fff", border: "none",
+    padding: "0.5rem 1.1rem", background: color, color: color === "#A07840" ? "#fff" : "#fff", border: "none",
     borderRadius: "8px", fontSize: "0.875rem", fontWeight: 600, cursor: "pointer",
+    fontFamily: "'Inter', sans-serif",
 });
 const btnSmall = (color) => ({
     padding: "0.3rem 0.7rem", background: "transparent", color, border: `1.5px solid ${color}`,
     borderRadius: "6px", fontSize: "0.75rem", fontWeight: 700, cursor: "pointer",
 });
-const formStyle = { background: "#f8f9fa", borderRadius: "10px", padding: "1rem", marginBottom: "1.25rem" };
-const labelStyle = { display: "block", fontSize: "0.75rem", fontWeight: 700, color: "#5f6368", marginBottom: "0.3rem", textTransform: "uppercase" };
-const inputStyle = { width: "100%", padding: "0.55rem 0.75rem", border: "1.5px solid #e0e0e0", borderRadius: "8px", fontSize: "0.9rem", boxSizing: "border-box" };
+const formStyle = { background: "rgba(201,169,110,0.06)", borderRadius: "10px", padding: "1rem", marginBottom: "1.25rem", border: "1px solid rgba(201,169,110,0.15)" };
+const labelStyle = { display: "block", fontSize: "0.72rem", fontWeight: 700, color: "#6B6B6B", marginBottom: "0.3rem", textTransform: "uppercase", letterSpacing: "1px" };
+const inputStyle = { width: "100%", padding: "0.55rem 0.75rem", border: "1.5px solid rgba(201,169,110,0.25)", borderRadius: "8px", fontSize: "0.9rem", boxSizing: "border-box", fontFamily: "'Inter', sans-serif" };
 const tableStyle = { width: "100%", borderCollapse: "collapse", fontSize: "0.9rem" };
-const thStyle = { padding: "0.65rem 1rem", textAlign: "left", fontSize: "0.75rem", fontWeight: 700, color: "#5f6368", textTransform: "uppercase", letterSpacing: "0.5px", whiteSpace: "nowrap" };
+const thStyle = { padding: "0.65rem 1rem", textAlign: "left", fontSize: "0.72rem", fontWeight: 700, color: "#6B6B6B", textTransform: "uppercase", letterSpacing: "1px", whiteSpace: "nowrap" };
 const tdStyle = { padding: "0.75rem 1rem" };
 const roleBadge = (role) => ({
     padding: "0.2rem 0.6rem", borderRadius: "20px", fontSize: "0.78rem", fontWeight: 700,
-    background: role === "admin" ? "rgba(118,75,162,0.1)" : "rgba(102,126,234,0.1)",
-    color: role === "admin" ? "#764ba2" : "#667eea",
+    background: role === "admin" ? "rgba(201,169,110,0.14)" : "rgba(201,169,110,0.07)",
+    color: role === "admin" ? "#A07840" : "#C9A96E",
+    border: role === "admin" ? "1px solid rgba(160,120,64,0.3)" : "1px solid rgba(201,169,110,0.2)",
 });
 const statusBadge = { padding: "0.2rem 0.6rem", borderRadius: "20px", fontSize: "0.78rem", fontWeight: 700 };
 

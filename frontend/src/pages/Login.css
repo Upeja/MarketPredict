@@ -1,12 +1,13 @@
 /* ============================================================
-   Login Page Styles
+   LOGIN PAGE — Lanka Leather Leader Brand
+   Luxury dark background with gold accents + glassmorphism card
    ============================================================ */
 .login-page {
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    background: linear-gradient(145deg, #0A0A0A 0%, #141414 45%, #0D0D0D 100%);
     padding: 1rem;
     position: relative;
     overflow: hidden;
@@ -16,38 +17,51 @@
 .login-blob {
     position: absolute;
     border-radius: 50%;
-    filter: blur(80px);
-    opacity: 0.15;
+    filter: blur(90px);
+    opacity: 0.14;
     pointer-events: none;
 }
 
 .login-blob-1 {
-    width: 500px;
-    height: 500px;
-    background: radial-gradient(circle, #667eea, transparent);
-    top: -100px;
-    right: -100px;
+    width: 520px;
+    height: 520px;
+    background: radial-gradient(circle, #C9A96E, transparent);
+    top: -120px;
+    right: -120px;
 }
 
 .login-blob-2 {
-    width: 400px;
-    height: 400px;
-    background: radial-gradient(circle, #764ba2, transparent);
-    bottom: -80px;
-    left: -80px;
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, #A07840, transparent);
+    bottom: -100px;
+    left: -100px;
+}
+
+/* Subtle leather texture lines */
+.login-page::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(0deg,
+            transparent,
+            transparent 40px,
+            rgba(201, 169, 110, 0.015) 40px,
+            rgba(201, 169, 110, 0.015) 41px);
+    pointer-events: none;
 }
 
 /* Card */
 .login-card {
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 24px;
-    padding: 2.5rem 2rem;
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(201, 169, 110, 0.18);
+    border-radius: var(--ll-radius-xl);
+    padding: 2.75rem 2.25rem;
     width: 100%;
-    max-width: 420px;
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+    max-width: 430px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(201, 169, 110, 0.08);
     position: relative;
     z-index: 1;
 }
@@ -55,58 +69,74 @@
 /* Brand */
 .login-brand {
     text-align: center;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
 }
 
-.login-brand-icon {
-    font-size: 3rem;
-    line-height: 1;
-    margin-bottom: 0.5rem;
+.login-brand-logo {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    margin: 0 auto 1rem;
+    display: block;
+    border-radius: 12px;
+    filter: brightness(1.05) contrast(1.02);
 }
 
 .login-brand-name {
     margin: 0;
-    font-size: 1.9rem;
+    font-family: 'Outfit', 'Inter', sans-serif;
+    font-size: 1.65rem;
     font-weight: 800;
-    color: #fff;
-    letter-spacing: -0.5px;
+    color: var(--ll-gold);
+    letter-spacing: 0.5px;
+}
+
+.login-brand-tagline {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--ll-gold-dark);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-top: 0.2rem;
 }
 
 .login-brand-sub {
-    margin: 0.25rem 0 0;
-    font-size: 0.85rem;
-    color: rgba(255, 255, 255, 0.5);
+    margin: 0.3rem 0 0;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.35);
 }
 
 .login-divider {
     height: 1px;
-    background: rgba(255, 255, 255, 0.1);
-    margin: 1.25rem 0;
+    background: linear-gradient(90deg, transparent, rgba(201, 169, 110, 0.25), transparent);
+    margin: 1.4rem 0;
 }
 
 .login-title {
-    margin: 0 0 0.25rem;
-    font-size: 1.35rem;
+    margin: 0 0 0.2rem;
+    font-family: 'Outfit', 'Inter', sans-serif;
+    font-size: 1.25rem;
     font-weight: 700;
     color: #fff;
 }
 
 .login-subtitle {
     margin: 0 0 1.5rem;
-    font-size: 0.85rem;
-    color: rgba(255, 255, 255, 0.45);
+    font-size: 0.83rem;
+    color: rgba(255, 255, 255, 0.38);
 }
 
 /* Error banner */
 .login-error {
-    background: rgba(239, 68, 68, 0.15);
-    border: 1px solid rgba(239, 68, 68, 0.4);
-    border-radius: 10px;
+    background: rgba(220, 38, 38, 0.12);
+    border: 1px solid rgba(220, 38, 38, 0.35);
+    border-radius: var(--ll-radius-sm);
     padding: 0.7rem 1rem;
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     color: #fca5a5;
     margin-bottom: 1rem;
 }
@@ -115,7 +145,7 @@
 .login-form {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 1.1rem;
 }
 
 .login-field {
@@ -125,11 +155,11 @@
 }
 
 .login-label {
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: rgba(201, 169, 110, 0.7);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 1px;
 }
 
 .login-input-wrap {
@@ -140,70 +170,77 @@
 
 .login-input-icon {
     position: absolute;
-    left: 0.85rem;
-    font-size: 1rem;
+    left: 0.9rem;
+    font-size: 0.95rem;
     pointer-events: none;
     z-index: 1;
+    opacity: 0.5;
 }
 
 .login-input {
     width: 100%;
-    padding: 0.8rem 0.9rem 0.8rem 2.6rem;
-    background: rgba(255, 255, 255, 0.07);
-    border: 1.5px solid rgba(255, 255, 255, 0.15);
-    border-radius: 10px;
+    padding: 0.85rem 0.95rem 0.85rem 2.7rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1.5px solid rgba(201, 169, 110, 0.18);
+    border-radius: var(--ll-radius-sm);
     color: #fff;
     font-size: 0.95rem;
+    font-family: 'Inter', sans-serif;
     outline: none;
-    transition: border-color 0.2s, background 0.2s;
+    transition: border-color 0.22s, background 0.22s, box-shadow 0.22s;
     box-sizing: border-box;
 }
 
 .login-input::placeholder {
-    color: rgba(255, 255, 255, 0.3);
+    color: rgba(255, 255, 255, 0.22);
 }
 
 .login-input:focus {
-    border-color: #667eea;
-    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--ll-gold);
+    background: rgba(201, 169, 110, 0.06);
+    box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.12);
 }
 
 .login-input:disabled {
-    opacity: 0.5;
+    opacity: 0.45;
     cursor: not-allowed;
 }
 
 /* Submit button */
 .login-btn {
     width: 100%;
-    padding: 0.9rem;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: #fff;
+    padding: 0.95rem;
+    background: var(--ll-gradient);
+    color: var(--ll-black);
     border: none;
-    border-radius: 10px;
+    border-radius: var(--ll-radius-sm);
+    font-family: 'Outfit', 'Inter', sans-serif;
     font-size: 1rem;
-    font-weight: 700;
+    font-weight: 800;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
     margin-top: 0.5rem;
-    transition: opacity 0.2s, transform 0.1s;
-    letter-spacing: 0.3px;
+    transition: all 0.22s var(--ll-ease);
+    letter-spacing: 0.6px;
+    box-shadow: 0 6px 20px rgba(201, 169, 110, 0.3);
 }
 
 .login-btn:hover:not(:disabled) {
-    opacity: 0.9;
-    transform: translateY(-1px);
+    opacity: 0.92;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(201, 169, 110, 0.4);
 }
 
 .login-btn:active:not(:disabled) {
     transform: translateY(0);
+    box-shadow: 0 4px 12px rgba(201, 169, 110, 0.25);
 }
 
 .login-btn:disabled {
-    opacity: 0.6;
+    opacity: 0.55;
     cursor: not-allowed;
 }
 
@@ -211,8 +248,8 @@
 .login-spinner {
     width: 16px;
     height: 16px;
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    border-top-color: #fff;
+    border: 2px solid rgba(0, 0, 0, 0.25);
+    border-top-color: var(--ll-black);
     border-radius: 50%;
     animation: spin 0.7s linear infinite;
 }
@@ -225,7 +262,8 @@
 
 .login-footer {
     text-align: center;
-    font-size: 0.78rem;
-    color: rgba(255, 255, 255, 0.25);
-    margin: 1.25rem 0 0;
+    font-size: 0.73rem;
+    color: rgba(201, 169, 110, 0.28);
+    margin: 1.4rem 0 0;
+    letter-spacing: 0.5px;
 }

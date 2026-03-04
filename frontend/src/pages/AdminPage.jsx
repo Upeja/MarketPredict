@@ -16,9 +16,9 @@ function AdminPage() {
     }
 
     const TABS = [
-        { key: "users", label: "👥 Users", component: <UserManagement /> },
-        { key: "audit", label: "📋 Audit Logs", component: <AuditLogs /> },
-        { key: "models", label: "📊 Model Logs", component: <ModelRunLogs /> },
+        { key: "users", label: "⚉ Users", component: <UserManagement /> },
+        { key: "audit", label: "≡ Audit Logs", component: <AuditLogs /> },
+        { key: "models", label: "◈ Model Logs", component: <ModelRunLogs /> },
     ];
 
     const active = TABS.find((t) => t.key === activeTab);
@@ -29,11 +29,11 @@ function AdminPage() {
             <div className="admin-header">
                 <div className="admin-header-inner">
                     <div>
-                        <h1 className="admin-title">⚙️ Admin Panel</h1>
+                        <h1 className="admin-title">⚙ Admin Panel</h1>
                         <p className="admin-subtitle">System management and monitoring tools</p>
                     </div>
                     <div className="admin-badge">
-                        <span>👑</span>
+                        <span>★</span>
                         <span>Signed in as <strong>{currentUser.username}</strong></span>
                     </div>
                 </div>

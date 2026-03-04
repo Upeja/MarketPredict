@@ -1,31 +1,31 @@
 /* ==============================================
-   REPORTS PAGE — CONTAINER & HEADER
+   REPORTS PAGE — Lanka Leather Leader Brand
    ============================================== */
 .rpt-container {
     padding: 2.5rem 2rem;
     max-width: 1400px;
     margin: 0 auto;
-    background: #f8f9fa;
+    background: var(--ll-bg);
     min-height: 100vh;
 }
 
 .rpt-container h1 {
-    color: #2d3436;
     margin-bottom: 0.6rem;
-    font-size: 2.8rem;
+    font-family: 'Outfit', 'Inter', sans-serif;
+    font-size: 2.6rem;
     text-align: center;
     font-weight: 800;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: var(--ll-gradient);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    letter-spacing: -0.8px;
+    letter-spacing: -0.5px;
 }
 
 .rpt-subtitle {
     text-align: center;
-    color: #636e72;
-    font-size: 1.05rem;
+    color: var(--ll-text-muted);
+    font-size: 1rem;
     margin-bottom: 2.5rem;
 }
 
@@ -33,14 +33,15 @@
 .rpt-empty {
     text-align: center;
     padding: 4rem 2rem;
-    font-size: 1.15rem;
-    color: #667eea;
-    background: white;
-    border-radius: 16px;
+    font-size: 1.1rem;
+    color: var(--ll-gold);
+    background: var(--ll-surface);
+    border-radius: var(--ll-radius-lg);
     margin: 2rem auto;
     max-width: 600px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    box-shadow: var(--ll-shadow-md);
     font-weight: 600;
+    font-family: 'Outfit', sans-serif;
 }
 
 /* ==============================================
@@ -48,42 +49,44 @@
    ============================================== */
 .rpt-tabs {
     display: flex;
-    gap: 0.75rem;
+    gap: 0.6rem;
     margin-bottom: 2rem;
     flex-wrap: wrap;
-    background: white;
-    padding: 0.75rem;
-    border-radius: 14px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
-    border: 1px solid rgba(102, 126, 234, 0.1);
+    background: var(--ll-surface);
+    padding: 0.7rem;
+    border-radius: var(--ll-radius-lg);
+    box-shadow: var(--ll-shadow-sm);
+    border: 1px solid var(--ll-border-light);
 }
 
 .rpt-tab {
     flex: 1;
     min-width: 160px;
-    padding: 0.85rem 1.2rem;
-    border: 2px solid transparent;
-    border-radius: 10px;
-    background: #f8f9fa;
-    color: #5f6368;
-    font-size: 0.92rem;
+    padding: 0.82rem 1.2rem;
+    border: 1.5px solid transparent;
+    border-radius: var(--ll-radius-sm);
+    background: var(--ll-bg);
+    color: var(--ll-text-muted);
+    font-size: 0.88rem;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+    transition: var(--ll-transition);
     white-space: nowrap;
+    font-family: 'Inter', sans-serif;
 }
 
 .rpt-tab:hover {
-    background: rgba(102, 126, 234, 0.08);
-    color: #667eea;
-    border-color: rgba(102, 126, 234, 0.2);
+    background: rgba(201, 169, 110, 0.08);
+    color: var(--ll-gold-dark);
+    border-color: rgba(201, 169, 110, 0.2);
 }
 
 .rpt-tab-active {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white !important;
+    background: var(--ll-gradient) !important;
+    color: var(--ll-black) !important;
     border-color: transparent !important;
-    box-shadow: 0 4px 14px rgba(102, 126, 234, 0.35);
+    box-shadow: 0 4px 14px rgba(201, 169, 110, 0.35);
+    font-weight: 800;
 }
 
 /* ==============================================
@@ -106,11 +109,23 @@
 }
 
 .rpt-section {
-    background: white;
-    border-radius: 18px;
+    background: var(--ll-surface);
+    border-radius: var(--ll-radius-xl);
     padding: 2.5rem;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-    border: 1px solid rgba(102, 126, 234, 0.1);
+    box-shadow: var(--ll-shadow-md);
+    border: 1px solid var(--ll-border-light);
+    position: relative;
+    overflow: hidden;
+}
+
+.rpt-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--ll-gradient);
 }
 
 .rpt-section-header {
@@ -124,47 +139,49 @@
 
 .rpt-section-header h2 {
     margin: 0 0 0.3rem;
-    font-size: 1.7rem;
+    font-family: 'Outfit', 'Inter', sans-serif;
+    font-size: 1.6rem;
     font-weight: 800;
-    color: #2d3436;
-    letter-spacing: -0.4px;
+    color: var(--ll-text);
+    letter-spacing: -0.3px;
 }
 
 .rpt-section-desc {
     margin: 0;
-    color: #636e72;
-    font-size: 0.95rem;
+    color: var(--ll-text-muted);
+    font-size: 0.92rem;
 }
 
 /* ==============================================
    BUTTONS
    ============================================== */
 .rpt-btn {
-    padding: 0.85rem 1.8rem;
-    border-radius: 10px;
-    font-size: 0.95rem;
+    padding: 0.82rem 1.8rem;
+    border-radius: var(--ll-radius-sm);
+    font-size: 0.92rem;
     font-weight: 700;
     cursor: pointer;
     border: none;
-    transition: all 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+    transition: var(--ll-transition);
     white-space: nowrap;
+    font-family: 'Outfit', 'Inter', sans-serif;
 }
 
 .rpt-btn:disabled {
-    opacity: 0.55;
+    opacity: 0.5;
     cursor: not-allowed;
     transform: none !important;
 }
 
 .rpt-btn-primary {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    box-shadow: 0 4px 14px rgba(102, 126, 234, 0.35);
+    background: var(--ll-gradient);
+    color: var(--ll-black);
+    box-shadow: 0 4px 14px rgba(201, 169, 110, 0.3);
 }
 
 .rpt-btn-primary:not(:disabled):hover {
     transform: translateY(-3px);
-    box-shadow: 0 8px 22px rgba(102, 126, 234, 0.45);
+    box-shadow: 0 8px 22px rgba(201, 169, 110, 0.42);
 }
 
 .rpt-btn-secondary {
@@ -179,13 +196,14 @@
 }
 
 .rpt-btn-outline {
-    background: white;
-    color: #667eea;
-    border: 2px solid #667eea;
+    background: var(--ll-surface);
+    color: var(--ll-gold-dark);
+    border: 2px solid rgba(201, 169, 110, 0.4);
 }
 
 .rpt-btn-outline:not(:disabled):hover {
-    background: rgba(102, 126, 234, 0.07);
+    background: rgba(201, 169, 110, 0.07);
+    border-color: var(--ll-gold);
     transform: translateY(-2px);
 }
 
@@ -195,13 +213,13 @@
 .rpt-loading {
     text-align: center;
     padding: 2.5rem;
-    color: #667eea;
-    font-size: 1.05rem;
+    color: var(--ll-gold);
+    font-size: 1rem;
     font-weight: 600;
-    background: linear-gradient(135deg, rgba(102, 126, 234, 0.06) 0%, rgba(118, 75, 162, 0.06) 100%);
-    border-radius: 12px;
+    background: rgba(201, 169, 110, 0.04);
+    border-radius: var(--ll-radius-md);
     margin: 1.5rem 0;
-    border: 1px dashed rgba(102, 126, 234, 0.3);
+    border: 1px dashed rgba(201, 169, 110, 0.28);
 }
 
 /* ==============================================
@@ -209,9 +227,9 @@
    ============================================== */
 .rpt-table-wrapper {
     overflow-x: auto;
-    border-radius: 12px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
-    border: 1px solid rgba(102, 126, 234, 0.1);
+    border-radius: var(--ll-radius-md);
+    box-shadow: var(--ll-shadow-sm);
+    border: 1px solid rgba(201, 169, 110, 0.12);
 }
 
 .rpt-table {
@@ -221,19 +239,20 @@
 }
 
 .rpt-table thead {
-    background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
+    background: rgba(201, 169, 110, 0.06);
 }
 
 .rpt-table th {
     padding: 1rem 1.2rem;
     text-align: left;
-    font-size: 0.78rem;
+    font-size: 0.72rem;
     font-weight: 700;
-    color: #5f6368;
+    color: var(--ll-text-muted);
     text-transform: uppercase;
     letter-spacing: 1.2px;
-    border-bottom: 2px solid rgba(102, 126, 234, 0.12);
+    border-bottom: 2px solid rgba(201, 169, 110, 0.14);
     white-space: nowrap;
+    font-family: 'Inter', sans-serif;
 }
 
 .rpt-th-sort {
@@ -243,52 +262,54 @@
 }
 
 .rpt-th-sort:hover {
-    color: #667eea;
+    color: var(--ll-gold-dark);
 }
 
 .rpt-table tbody tr {
-    border-bottom: 1px solid #f0f0f5;
+    border-bottom: 1px solid rgba(201, 169, 110, 0.06);
     transition: background 0.15s;
 }
 
 .rpt-table tbody tr:hover {
-    background: rgba(102, 126, 234, 0.04);
+    background: rgba(201, 169, 110, 0.04);
 }
 
 .rpt-table td {
     padding: 0.9rem 1.2rem;
-    color: #2d3436;
+    color: var(--ll-text);
     vertical-align: middle;
 }
 
 .rpt-td-product {
     font-weight: 700;
-    color: #2d3436;
+    color: var(--ll-text);
+    font-family: 'Outfit', sans-serif;
 }
 
 .rpt-td-forecast {
-    color: #764ba2;
+    color: var(--ll-gold-dark);
     font-weight: 600;
 }
 
 .rpt-td-pos {
-    color: #10b981;
+    color: var(--ll-success);
     font-weight: 700;
 }
 
 .rpt-td-neg {
-    color: #ef4444;
+    color: var(--ll-danger);
     font-weight: 700;
 }
 
 .rpt-td-rank {
     font-weight: 900;
-    color: #667eea;
+    color: var(--ll-gold);
     font-size: 1.05rem;
+    font-family: 'Outfit', sans-serif;
 }
 
 .rpt-tr-top {
-    background: rgba(102, 126, 234, 0.035);
+    background: rgba(201, 169, 110, 0.04);
 }
 
 /* ==============================================
@@ -298,24 +319,24 @@
     display: inline-block;
     padding: 0.3rem 0.8rem;
     border-radius: 20px;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 700;
     letter-spacing: 0.3px;
 }
 
 .trend-growing {
-    background: rgba(16, 185, 129, 0.12);
-    color: #059669;
+    background: rgba(47, 158, 68, 0.1);
+    color: var(--ll-success);
 }
 
 .trend-stable {
-    background: rgba(102, 126, 234, 0.12);
-    color: #667eea;
+    background: rgba(201, 169, 110, 0.1);
+    color: var(--ll-gold-dark);
 }
 
 .trend-declining {
-    background: rgba(239, 68, 68, 0.12);
-    color: #ef4444;
+    background: var(--ll-danger-bg);
+    color: var(--ll-danger);
 }
 
 /* ==============================================
@@ -328,8 +349,9 @@
     flex-wrap: wrap;
     margin-bottom: 2rem;
     padding: 1.5rem;
-    background: #f8f9fa;
-    border-radius: 12px;
+    background: var(--ll-bg);
+    border-radius: var(--ll-radius-md);
+    border: 1px solid var(--ll-border-light);
 }
 
 .rpt-control-group {
@@ -339,42 +361,45 @@
 }
 
 .rpt-control-group label {
-    font-size: 0.78rem;
+    font-size: 0.72rem;
     font-weight: 700;
-    color: #5f6368;
+    color: var(--ll-text-muted);
     text-transform: uppercase;
     letter-spacing: 1px;
+    font-family: 'Inter', sans-serif;
 }
 
 .rpt-control-group select {
-    padding: 0.8rem 1.1rem;
-    border: 2px solid #e0e0e0;
-    border-radius: 10px;
-    font-size: 0.95rem;
-    background: white;
-    color: #2d3436;
+    padding: 0.82rem 1.1rem;
+    border: 1.5px solid rgba(201, 169, 110, 0.22);
+    border-radius: var(--ll-radius-sm);
+    font-size: 0.92rem;
+    background: var(--ll-surface);
+    color: var(--ll-text);
     font-weight: 500;
     min-width: 200px;
     cursor: pointer;
-    transition: border-color 0.2s;
+    transition: var(--ll-transition);
+    font-family: 'Inter', sans-serif;
 }
 
 .rpt-control-group select:hover,
 .rpt-control-group select:focus {
-    border-color: #667eea;
+    border-color: var(--ll-gold);
     outline: none;
-    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.12);
+    box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.12);
 }
 
 .rpt-vs-badge {
-    padding: 0.8rem 1rem;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
+    padding: 0.82rem 1rem;
+    background: var(--ll-gradient);
+    color: var(--ll-black);
     font-weight: 900;
-    font-size: 0.9rem;
-    border-radius: 10px;
+    font-size: 0.88rem;
+    border-radius: var(--ll-radius-sm);
     letter-spacing: 1px;
     align-self: flex-end;
+    font-family: 'Outfit', sans-serif;
 }
 
 .rpt-stats-row {
@@ -385,15 +410,16 @@
 }
 
 .rpt-stats-card {
-    background: white;
-    border: 1px solid #eee;
+    background: var(--ll-surface);
+    border: 1px solid var(--ll-border-light);
     border-top: 4px solid;
-    border-radius: 12px;
+    border-radius: var(--ll-radius-md);
     padding: 1.4rem 1.8rem;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    box-shadow: var(--ll-shadow-sm);
 }
 
 .rpt-stats-title {
+    font-family: 'Outfit', 'Inter', sans-serif;
     font-weight: 800;
     font-size: 1rem;
     margin-bottom: 1rem;
@@ -406,26 +432,28 @@
 
 .rpt-stat-key {
     display: block;
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: #9ca3af;
+    color: var(--ll-text-light);
     margin-bottom: 0.2rem;
+    font-family: 'Inter', sans-serif;
 }
 
 .rpt-stat-val {
+    font-family: 'Outfit', sans-serif;
     font-size: 1.4rem;
     font-weight: 900;
-    color: #2d3436;
+    color: var(--ll-text);
 }
 
 .rpt-chart-wrapper {
     height: 420px;
     padding: 1.5rem;
-    background: rgba(102, 126, 234, 0.03);
-    border-radius: 14px;
-    border: 1px solid rgba(102, 126, 234, 0.1);
+    background: rgba(201, 169, 110, 0.03);
+    border-radius: var(--ll-radius-md);
+    border: 1px solid var(--ll-border-light);
 }
 
 /* ==============================================
@@ -439,23 +467,24 @@
 }
 
 .rpt-rank-select {
-    padding: 0.8rem 1.1rem;
-    border: 2px solid #e0e0e0;
-    border-radius: 10px;
-    font-size: 0.95rem;
-    background: white;
-    color: #2d3436;
+    padding: 0.82rem 1.1rem;
+    border: 1.5px solid rgba(201, 169, 110, 0.22);
+    border-radius: var(--ll-radius-sm);
+    font-size: 0.92rem;
+    background: var(--ll-surface);
+    color: var(--ll-text);
     font-weight: 500;
     cursor: pointer;
-    transition: border-color 0.2s;
+    transition: var(--ll-transition);
     min-width: 200px;
+    font-family: 'Inter', sans-serif;
 }
 
 .rpt-rank-select:hover,
 .rpt-rank-select:focus {
-    border-color: #667eea;
+    border-color: var(--ll-gold);
     outline: none;
-    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.12);
+    box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.12);
 }
 
 /* Podium */
@@ -469,9 +498,9 @@
 .rpt-podium-card {
     text-align: center;
     padding: 2rem 1rem;
-    border-radius: 16px;
-    transition: transform 0.25s;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    border-radius: var(--ll-radius-lg);
+    transition: transform 0.25s var(--ll-ease);
+    box-shadow: var(--ll-shadow-md);
 }
 
 .rpt-podium-card:hover {
@@ -479,8 +508,8 @@
 }
 
 .rpt-podium-1 {
-    background: linear-gradient(135deg, #fef9c3 0%, #fde68a 100%);
-    border: 2px solid #f59e0b;
+    background: linear-gradient(135deg, #FDF6E3 0%, #F0D898 100%);
+    border: 2px solid rgba(201, 169, 110, 0.6);
 }
 
 .rpt-podium-2 {
@@ -499,17 +528,19 @@
 }
 
 .rpt-podium-name {
+    font-family: 'Outfit', sans-serif;
     font-weight: 700;
     font-size: 0.95rem;
-    color: #2d3436;
+    color: var(--ll-text);
     margin-bottom: 0.5rem;
     word-break: break-word;
 }
 
 .rpt-podium-value {
+    font-family: 'Outfit', sans-serif;
     font-size: 2rem;
     font-weight: 900;
-    color: #2d3436;
+    color: var(--ll-text);
 }
 
 .rpt-podium-trend {
@@ -521,9 +552,9 @@
 .rpt-bar-chart-wrapper {
     height: 360px;
     padding: 1.5rem 1rem;
-    background: rgba(102, 126, 234, 0.03);
-    border-radius: 14px;
-    border: 1px solid rgba(102, 126, 234, 0.1);
+    background: rgba(201, 169, 110, 0.03);
+    border-radius: var(--ll-radius-md);
+    border: 1px solid var(--ll-border-light);
     margin-bottom: 1rem;
 }
 
@@ -537,18 +568,19 @@
 }
 
 .rpt-export-config {
-    background: #f8f9fa;
-    border-radius: 14px;
+    background: var(--ll-bg);
+    border-radius: var(--ll-radius-md);
     padding: 2rem;
-    border: 1px solid rgba(102, 126, 234, 0.1);
+    border: 1px solid var(--ll-border-light);
 }
 
 .rpt-export-config h3,
 .rpt-export-preview h3 {
     margin: 0 0 1.5rem;
-    font-size: 1.05rem;
+    font-family: 'Outfit', 'Inter', sans-serif;
+    font-size: 1rem;
     font-weight: 800;
-    color: #2d3436;
+    color: var(--ll-text);
 }
 
 .rpt-form-group {
@@ -559,28 +591,30 @@
 }
 
 .rpt-form-group label {
-    font-size: 0.78rem;
+    font-size: 0.72rem;
     font-weight: 700;
-    color: #5f6368;
+    color: var(--ll-text-muted);
     text-transform: uppercase;
     letter-spacing: 1px;
+    font-family: 'Inter', sans-serif;
 }
 
 .rpt-form-group select {
     padding: 0.8rem 1rem;
-    border: 2px solid #e0e0e0;
-    border-radius: 10px;
-    font-size: 0.95rem;
-    background: white;
-    color: #2d3436;
+    border: 1.5px solid rgba(201, 169, 110, 0.22);
+    border-radius: var(--ll-radius-sm);
+    font-size: 0.92rem;
+    background: var(--ll-surface);
+    color: var(--ll-text);
     cursor: pointer;
-    transition: border-color 0.2s;
+    transition: var(--ll-transition);
+    font-family: 'Inter', sans-serif;
 }
 
 .rpt-form-group select:focus {
     outline: none;
-    border-color: #667eea;
-    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.12);
+    border-color: var(--ll-gold);
+    box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.12);
 }
 
 .rpt-export-actions {
@@ -591,29 +625,29 @@
 }
 
 .rpt-export-preview {
-    background: white;
-    border-radius: 14px;
+    background: var(--ll-surface);
+    border-radius: var(--ll-radius-md);
     padding: 2rem;
-    border: 1px solid rgba(102, 126, 234, 0.1);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--ll-border-light);
+    box-shadow: var(--ll-shadow-sm);
 }
 
 .rpt-preview-empty {
     text-align: center;
-    color: #9ca3af;
-    font-size: 0.95rem;
+    color: var(--ll-text-light);
+    font-size: 0.92rem;
     padding: 3rem 1rem;
-    border: 2px dashed #e0e0e0;
-    border-radius: 12px;
+    border: 2px dashed rgba(201, 169, 110, 0.2);
+    border-radius: var(--ll-radius-md);
     margin-top: 0.5rem;
 }
 
 .rpt-preview-more {
     text-align: center;
-    color: #9ca3af;
+    color: var(--ll-text-light);
     font-style: italic;
     padding: 0.8rem;
-    background: #f8f9fa;
+    background: var(--ll-bg);
 }
 
 /* ==============================================
@@ -672,8 +706,8 @@
     }
 
     .rpt-tab {
-        font-size: 0.82rem;
-        padding: 0.75rem 0.9rem;
+        font-size: 0.8rem;
+        padding: 0.72rem 0.85rem;
         min-width: 130px;
     }
 

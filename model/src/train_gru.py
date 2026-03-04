@@ -8,42 +8,34 @@ from tensorflow.keras.models import Sequential
 from tensorflow.keras.layers import GRU, Dense, Dropout, Input
 from tensorflow.keras.callbacks import EarlyStopping
 import joblib
+import time
 
 print("===== Training GRU Models (Baseline Demand Only) =====")
 
-# -----------------------------
-# Paths
-# -----------------------------
+
 ROOT = Path(__file__).resolve().parents[2]
 DATA_LONG = ROOT / "dataset" / "cleaned_sales_long.csv"
 OUT_DIR = ROOT / "model" / "model_files"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-# -----------------------------
-# Config
-# -----------------------------
+
 SEQ_LEN = 6
 EPOCHS = 60
 BATCH_SIZE = 8
 
-# -----------------------------
-# Helpers
-# -----------------------------
+
 def safe_name(name: str) -> str:
     return re.sub(r'[\\/:*?"<>|]', "_", name)
 
-# -----------------------------
-# Load Data
-# -----------------------------
+
 df = pd.read_csv(DATA_LONG)
 df["month"] = pd.to_datetime(df["month"])
 
 products = df["product"].unique()
 print("Products found:", products)
 
-# -----------------------------
-# Train per product
-# -----------------------------
+start_total = time.time()
+
 for product in products:
     print(f"\n--- Training model for {product} ---")
 
@@ -66,9 +58,7 @@ for product in products:
     X = np.array(X)
     y = np.array(y)
 
-    # -----------------------------
-    # GRU Model
-    # -----------------------------
+
     model = Sequential([
         Input(shape=(SEQ_LEN, 1)),
         GRU(64),
@@ -78,7 +68,8 @@ for product in products:
 
     model.compile(optimizer="adam", loss="mse")
 
-    model.fit(
+    start = time.time()
+    history = model.fit(
         X,
         y,
         epochs=EPOCHS,
@@ -92,6 +83,9 @@ for product in products:
         ],
         verbose=0
     )
+    end = time.time()
+    
+    print(f"[TRAIN] {product}: {end - start:.2f}s")
 
     safe_product = safe_name(product)
 
@@ -101,3 +95,5 @@ for product in products:
     print(f"[OK] Saved model & scaler for {product}")
 
 print("\n[DONE] All product models trained successfully")
+end_total = time.time()
+print(f"[TRAIN] TOTAL TIME: {end_total - start_total:.2f}s")

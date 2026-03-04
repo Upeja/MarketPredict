@@ -1,16 +1,20 @@
 /* ============================================================
-   Admin Page Styles
+   Admin Page Styles — Lanka Leather Leader Brand
+   Black header with gold tab accents
    ============================================================ */
 .admin-page {
     display: flex;
     flex-direction: column;
     min-height: 100%;
+    background: var(--ll-bg);
 }
 
-/* Header */
+/* ── Header ── */
 .admin-header {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, var(--ll-black) 0%, var(--ll-charcoal) 100%);
     padding: 1.75rem 2rem 0;
+    border-bottom: 1px solid rgba(201, 169, 110, 0.15);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
 }
 
 .admin-header-inner {
@@ -22,31 +26,33 @@
 
 .admin-title {
     margin: 0;
-    font-size: 1.6rem;
+    font-family: 'Outfit', 'Inter', sans-serif;
+    font-size: 1.55rem;
     font-weight: 800;
-    color: #fff;
-    letter-spacing: -0.4px;
+    color: var(--ll-gold);
+    letter-spacing: -0.3px;
 }
 
 .admin-subtitle {
     margin: 0.2rem 0 0;
-    font-size: 0.87rem;
-    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.85rem;
+    color: rgba(201, 169, 110, 0.5);
 }
 
 .admin-badge {
     display: flex;
     align-items: center;
     gap: 0.4rem;
-    background: rgba(255, 255, 255, 0.15);
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(201, 169, 110, 0.12);
+    border: 1px solid rgba(201, 169, 110, 0.3);
     border-radius: 20px;
     padding: 0.4rem 0.9rem;
     font-size: 0.82rem;
-    color: #fff;
+    color: var(--ll-gold-light);
+    font-weight: 500;
 }
 
-/* Tabs */
+/* ── Tabs ── */
 .admin-tabs {
     display: flex;
     gap: 0.25rem;
@@ -54,40 +60,56 @@
 
 .admin-tab {
     padding: 0.65rem 1.3rem;
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(201, 169, 110, 0.06);
     border: none;
     border-radius: 8px 8px 0 0;
-    color: rgba(255, 255, 255, 0.7);
-    font-size: 0.9rem;
+    color: rgba(201, 169, 110, 0.55);
+    font-size: 0.88rem;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.1px;
 }
 
 .admin-tab:hover {
-    background: rgba(255, 255, 255, 0.18);
-    color: #fff;
+    background: rgba(201, 169, 110, 0.12);
+    color: var(--ll-gold-light);
 }
 
 .admin-tab.active {
-    background: white;
-    color: #667eea;
-    font-weight: 700;
+    background: var(--ll-surface);
+    color: var(--ll-gold-dark);
+    font-weight: 800;
+    box-shadow: 0 -2px 0 var(--ll-gold) inset;
 }
 
-/* Content */
+/* ── Content area ── */
 .admin-content {
     flex: 1;
     padding: 1.75rem 2rem;
-    background: #f5f7fa;
+    background: var(--ll-bg);
 }
 
 .admin-panel {
-    background: white;
-    border-radius: 14px;
-    padding: 1.5rem;
-    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
-    min-height: 400px;
+    background: var(--ll-surface);
+    border-radius: var(--ll-radius-lg);
+    padding: 1.75rem;
+    box-shadow: var(--ll-shadow-md);
+    min-height: 420px;
+    border: 1px solid var(--ll-border-light);
+    position: relative;
+    overflow: hidden;
+}
+
+.admin-panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--ll-gradient);
 }
 
 @media (max-width: 768px) {

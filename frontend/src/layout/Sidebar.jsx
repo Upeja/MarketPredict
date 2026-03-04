@@ -2,13 +2,14 @@ import React from "react";
 import { NavLink } from "react-router-dom";
 import { useAppContext } from "../context/AppContext";
 import "./AppLayout.css";
+import "./Sidebar.css";
 
 const NAV_ITEMS = [
-    { path: "/dashboard", label: "Dashboard", icon: "📊" },
-    { path: "/upload", label: "CSV Upload", icon: "📁" },
-    { path: "/manual", label: "Manual Predict", icon: "🔮" },
-    { path: "/inventory", label: "Inventory", icon: "📦" },
-    { path: "/reports", label: "Reports", icon: "📋" },
+    { path: "/dashboard", label: "Dashboard", icon: "◎" },
+    { path: "/upload", label: "CSV Upload", icon: "↑" },
+    { path: "/manual", label: "Manual Predict", icon: "✦" },
+    { path: "/inventory", label: "Inventory", icon: "▣" },
+    { path: "/reports", label: "Reports", icon: "≡" },
 ];
 
 function Sidebar({ mobileOpen, onClose }) {
@@ -25,17 +26,19 @@ function Sidebar({ mobileOpen, onClose }) {
             <aside className={`app-sidebar ${mobileOpen ? "open" : ""}`}>
                 {/* ── Brand ── */}
                 <div className="sidebar-brand">
-                    <div className="sidebar-logo">📈</div>
+                    <img
+                        src="/ll-logo.jpg"
+                        alt="Lanka Leather Leader"
+                        className="sidebar-logo-img"
+                    />
                     <div className="sidebar-brand-text">
-                        <span className="sidebar-brand-name">MarketPredict</span>
-                        <span className="sidebar-brand-sub">Sales Forecasting</span>
+                        <span className="sidebar-brand-name">Lanka Leather</span>
+                        <span className="sidebar-brand-sub">Sales Intelligence</span>
                     </div>
                 </div>
 
-                <div className="sidebar-divider" />
-
                 {/* ── Nav label ── */}
-                <p className="sidebar-section-label">NAVIGATION</p>
+                <p className="sidebar-section-label" style={{ marginTop: "1.2rem" }}>Navigation</p>
 
                 {/* ── Nav items ── */}
                 <nav className="sidebar-nav">
@@ -57,8 +60,8 @@ function Sidebar({ mobileOpen, onClose }) {
                 {/* ── Admin section (admin role only) ── */}
                 {currentUser?.role === "admin" && (
                     <>
-                        <div className="sidebar-divider" />
-                        <p className="sidebar-section-label">ADMINISTRATION</p>
+                        <div className="sidebar-divider" style={{ margin: "0.8rem 1rem" }} />
+                        <p className="sidebar-section-label">Administration</p>
                         <nav className="sidebar-nav">
                             <NavLink
                                 to="/admin"
@@ -67,7 +70,7 @@ function Sidebar({ mobileOpen, onClose }) {
                                     `sidebar-nav-item admin-nav-item ${isActive ? "active" : ""}`
                                 }
                             >
-                                <span className="sidebar-nav-icon">⚙️</span>
+                                <span className="sidebar-nav-icon">⚙</span>
                                 <span className="sidebar-nav-label">Admin Panel</span>
                             </NavLink>
                         </nav>
@@ -80,7 +83,7 @@ function Sidebar({ mobileOpen, onClose }) {
                         <span>⚡</span>
                         <span>Powered by GRU Neural Networks</span>
                     </div>
-                    <p className="sidebar-version">v1.0.0 · 2026</p>
+                    <p className="sidebar-version">v1.0.0 · Lanka Leather Leader © 2026</p>
                 </div>
             </aside>
         </>

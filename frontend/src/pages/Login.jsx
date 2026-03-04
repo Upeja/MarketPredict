@@ -44,9 +44,14 @@ function Login() {
       <div className="login-card">
         {/* Brand header */}
         <div className="login-brand">
-          <div className="login-brand-icon">📈</div>
-          <h1 className="login-brand-name">MarketPredict</h1>
-          <p className="login-brand-sub">Sales Forecasting Platform</p>
+          <img
+            src="/ll-logo.jpg"
+            alt="Lanka Leather Leader"
+            className="login-brand-logo"
+          />
+          <h1 className="login-brand-name">Lanka Leather</h1>
+          <p className="login-brand-tagline">Leader</p>
+          <p className="login-brand-sub">Sales Intelligence Platform</p>
         </div>
 
         <div className="login-divider" />
@@ -56,7 +61,7 @@ function Login() {
 
         {error && (
           <div className="login-error">
-            <span>⚠️</span>
+            <span>⚠</span>
             <span>{error}</span>
           </div>
         )}
@@ -106,7 +111,7 @@ function Login() {
         </form>
 
         <p className="login-footer">
-          Lanka Leather Leader · Internal Portal
+          Lanka Leather Leader · Internal Portal · 2026
         </p>
       </div>
     </div>

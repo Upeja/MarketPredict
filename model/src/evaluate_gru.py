@@ -8,6 +8,7 @@ import joblib
 from tensorflow.keras.models import load_model
 from sklearn.metrics import mean_absolute_error, mean_squared_error
 import math
+import matplotlib.pyplot as plt
 
 print("===== GRU Model Evaluation (MAE / RMSE) =====")
 
@@ -96,6 +97,26 @@ for product in products:
         preds_scaled
     ).flatten()
 
+    y_test_pred_base_scaled = X_test[:, -1, 0]
+    y_test_pred_base = scaler.inverse_transform(
+        y_test_pred_base_scaled.reshape(-1, 1)
+    ).flatten()
+
+    # Save plot for first product (or specific product)
+    if product == "Ankle Shoes" or product == products[0]:
+        plt.figure()
+        plt.plot(y_true, label="Actual")
+        plt.plot(y_pred, label="GRU Predicted")
+        plt.plot(y_test_pred_base, label="Baseline Predicted")
+        plt.title(f"Actual vs Predicted — {product}")
+        plt.xlabel("Test Month Index")
+        plt.ylabel("Sales")
+        plt.legend()
+        plt.tight_layout()
+        plt.savefig(ROOT / "model" / f"actual_vs_pred_{safe_product}.png", dpi=200)
+        plt.close()
+        print(f"Saved Actual vs Predicted plot for {product}")
+
     # -----------------------------
     # Metrics
     # -----------------------------
@@ -117,5 +138,5 @@ results_df = pd.DataFrame(results)
 out_file = ROOT / "model" / "evaluation_results.csv"
 results_df.to_csv(out_file, index=False)
 
-print("\n✅ Evaluation completed")
+print("\n[OK] Evaluation completed")
 print("Saved to:", out_file)
