@@ -30,7 +30,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,COW CG SOFTY DT - 1.2 / 1.4 BLACK,SQ.FT,168.13,260.6,43814.84
 2025-11,2025,COW CG SOFTY DT - 1.2 / 1.4 BLACK,SQ.FT,111.33,260.44,28994.42
 2025-12,2025,COW CG SOFTY DT - 1.2 / 1.4 BLACK,SQ.FT,546.86,254.27,139052.46
-2026-01,2026,COW CG SOFTY DT - 1.2 / 1.4 BLACK,SQ.FT,480.3,267.53,128494.06
 2026-02,2026,COW CG SOFTY DT - 1.2 / 1.4 BLACK,SQ.FT,458.89,273.42,125468.26
 2023-06,2023,Crust Lining,SQ.FT,242.7,257.35,62459.17
 2023-07,2023,Crust Lining,SQ.FT,127.81,263.32,33654.51
@@ -63,7 +62,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Crust Lining,SQ.FT,292.56,315.15,92200.61
 2025-11,2025,Crust Lining,SQ.FT,176.84,308.8,54607.56
 2025-12,2025,Crust Lining,SQ.FT,611.4,306.64,187476.74
-2026-01,2026,Crust Lining,SQ.FT,483.83,333.94,161570.79
 2026-02,2026,Crust Lining,SQ.FT,491.03,324.76,159465.9
 2023-06,2023,FINISHED LEATHER,SQ.FT,115.68,211.34,24447.29
 2023-07,2023,FINISHED LEATHER,SQ.FT,172.79,221.14,38210.59
@@ -96,7 +94,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,FINISHED LEATHER,SQ.FT,210.42,253.36,53312.45
 2025-11,2025,FINISHED LEATHER,SQ.FT,105.5,252.76,26665.96
 2025-12,2025,FINISHED LEATHER,SQ.FT,511.11,245.79,125627.73
-2026-01,2026,FINISHED LEATHER,SQ.FT,205.66,265.71,54646.88
 2026-02,2026,FINISHED LEATHER,SQ.FT,304.71,259.55,79086.46
 2023-06,2023,Black One Shot,Btl,6.66,856.69,5705.53
 2023-07,2023,Black One Shot,Btl,5.0,825.65,4128.25
@@ -129,7 +126,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Black One Shot,Btl,7.17,959.64,6880.61
 2025-11,2025,Black One Shot,Btl,4.93,1002.47,4942.15
 2025-12,2025,Black One Shot,Btl,25.88,1001.68,25923.55
-2026-01,2026,Black One Shot,Btl,17.44,1026.73,17906.22
 2026-02,2026,Black One Shot,Btl,16.15,1050.55,16966.37
 2023-06,2023,Pigment Black,GR,1607.37,3.25,5226.16
 2023-07,2023,Pigment Black,GR,906.47,3.15,2851.57
@@ -162,7 +158,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Pigment Black,GR,613.85,3.66,2247.69
 2025-11,2025,Pigment Black,GR,990.05,3.67,3631.28
 2025-12,2025,Pigment Black,GR,1464.23,3.79,5556.35
-2026-01,2026,Pigment Black,GR,2058.73,3.92,8076.02
 2026-02,2026,Pigment Black,GR,2796.57,4.06,11347.24
 2023-06,2023,Pigment Tan,ML,1553.41,3.01,4683.08
 2023-07,2023,Pigment Tan,ML,1756.93,2.96,5202.97
@@ -195,7 +190,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Pigment Tan,ML,2009.78,3.5,7043.14
 2025-11,2025,Pigment Tan,ML,804.75,3.43,2761.28
 2025-12,2025,Pigment Tan,ML,4324.32,3.47,14986.6
-2026-01,2026,Pigment Tan,ML,1798.06,3.82,6871.62
 2026-02,2026,Pigment Tan,ML,2748.09,3.7,10179.1
 2023-06,2023,Solvent Mix 1 L,Nos,22.23,957.87,21293.37
 2023-07,2023,Solvent Mix 1 L,Nos,9.73,969.4,9432.29
@@ -228,7 +222,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Solvent Mix 1 L,Nos,30.96,1090.45,33760.29
 2025-11,2025,Solvent Mix 1 L,Nos,14.74,1102.98,16257.96
 2025-12,2025,Solvent Mix 1 L,Nos,16.55,1078.24,17844.94
-2026-01,2026,Solvent Mix 1 L,Nos,41.56,1186.93,49329.0
 2026-02,2026,Solvent Mix 1 L,Nos,35.58,1195.5,42535.92
 2023-06,2023,Rockstick Adhesive 4L,Nos,26.99,1001.52,27031.04
 2023-07,2023,Rockstick Adhesive 4L,Nos,15.75,1009.7,15902.85
@@ -261,7 +254,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Rockstick Adhesive 4L,Nos,27.07,1160.68,31419.72
 2025-11,2025,Rockstick Adhesive 4L,Nos,10.54,1185.18,12491.85
 2025-12,2025,Rockstick Adhesive 4L,Nos,51.85,1172.09,60772.63
-2026-01,2026,Rockstick Adhesive 4L,Nos,33.42,1250.86,41803.65
 2026-02,2026,Rockstick Adhesive 4L,Nos,48.02,1269.13,60943.57
 2023-06,2023,Rock Stick Glue Yellow 1 L,Btl,9.6,634.65,6092.63
 2023-07,2023,Rock Stick Glue Yellow 1 L,Btl,6.59,654.75,4314.77
@@ -294,7 +286,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Rock Stick Glue Yellow 1 L,Btl,11.54,734.61,8477.42
 2025-11,2025,Rock Stick Glue Yellow 1 L,Btl,8.06,767.83,6188.69
 2025-12,2025,Rock Stick Glue Yellow 1 L,Btl,24.64,761.7,18768.3
-2026-01,2026,Rock Stick Glue Yellow 1 L,Btl,14.72,802.22,11808.71
 2026-02,2026,Rock Stick Glue Yellow 1 L,Btl,21.09,825.4,17407.78
 2023-06,2023,Rockstick N/H,Btl,11.21,744.38,8344.46
 2023-07,2023,Rockstick N/H,Btl,8.73,762.15,6653.6
@@ -327,7 +318,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Rockstick N/H,Btl,12.38,867.69,10742.02
 2025-11,2025,Rockstick N/H,Btl,5.73,883.24,5060.94
 2025-12,2025,Rockstick N/H,Btl,18.1,885.69,16030.98
-2026-01,2026,Rockstick N/H,Btl,11.48,915.15,10505.87
 2026-02,2026,Rockstick N/H,Btl,10.34,905.45,9362.32
 2023-06,2023,ROCK STICK P/H 1 L,Nos,27.2,5657.4,153881.31
 2023-07,2023,ROCK STICK P/H 1 L,Nos,18.97,5858.7,111139.5
@@ -360,7 +350,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,ROCK STICK P/H 1 L,Nos,31.51,6816.94,214801.81
 2025-11,2025,ROCK STICK P/H 1 L,Nos,7.99,6830.26,54573.74
 2025-12,2025,ROCK STICK P/H 1 L,Nos,64.89,6847.47,444332.63
-2026-01,2026,ROCK STICK P/H 1 L,Nos,14.07,7327.38,103096.2
 2026-02,2026,ROCK STICK P/H 1 L,Nos,42.11,7029.77,296023.7
 2023-06,2023,ROCK STICK P/H 4 L,Nos,10.95,1730.81,18952.37
 2023-07,2023,ROCK STICK P/H 4 L,Nos,9.96,1701.61,16948.07
@@ -393,7 +382,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,ROCK STICK P/H 4 L,Nos,32.36,1987.28,64308.44
 2025-11,2025,ROCK STICK P/H 4 L,Nos,16.46,1998.19,32890.25
 2025-12,2025,ROCK STICK P/H 4 L,Nos,36.61,2012.25,73668.61
-2026-01,2026,ROCK STICK P/H 4 L,Nos,19.5,2175.08,42414.06
 2026-02,2026,ROCK STICK P/H 4 L,Nos,45.11,2111.14,95233.4
 2023-06,2023,Shoe Brush,Nos,9.19,1804.14,16580.06
 2023-07,2023,Shoe Brush,Nos,7.37,1824.01,13442.95
@@ -426,7 +414,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Shoe Brush,Nos,9.37,2145.02,20098.8
 2025-11,2025,Shoe Brush,Nos,21.31,2193.44,46742.1
 2025-12,2025,Shoe Brush,Nos,55.49,2150.03,119305.41
-2026-01,2026,Shoe Brush,Nos,40.69,2234.61,90926.15
 2026-02,2026,Shoe Brush,Nos,22.07,2255.68,49782.96
 2023-06,2023,Lacquer,Nos,28.55,1974.38,56368.55
 2023-07,2023,Lacquer,Nos,10.88,1941.18,21120.04
@@ -459,7 +446,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Lacquer,Nos,21.53,2314.45,49830.15
 2025-11,2025,Lacquer,Nos,18.76,2299.07,43130.53
 2025-12,2025,Lacquer,Nos,36.23,2214.27,80223.15
-2026-01,2026,Lacquer,Nos,20.21,2353.91,47572.59
 2026-02,2026,Lacquer,Nos,13.24,2394.74,31706.4
 2023-06,2023,Laquer,Nos,9.96,6933.65,69059.11
 2023-07,2023,Laquer,Nos,21.08,6671.28,140630.59
@@ -492,7 +478,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Laquer,Nos,21.97,7872.86,172966.66
 2025-11,2025,Laquer,Nos,17.69,7959.87,140810.15
 2025-12,2025,Laquer,Nos,45.3,7784.14,352621.71
-2026-01,2026,Laquer,Nos,20.97,8406.87,176292.14
 2026-02,2026,Laquer,Nos,28.46,8337.13,237274.73
 2023-06,2023,Padded Board 2 MM,Nos,15.85,198.33,3143.59
 2023-07,2023,Padded Board 2 MM,Nos,21.32,196.48,4189.04
@@ -525,7 +510,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Padded Board 2 MM,Nos,24.26,231.88,5625.51
 2025-11,2025,Padded Board 2 MM,Nos,11.66,221.44,2582.03
 2025-12,2025,Padded Board 2 MM,Nos,56.19,223.23,12543.46
-2026-01,2026,Padded Board 2 MM,Nos,19.11,246.4,4708.66
 2026-02,2026,Padded Board 2 MM,Nos,26.3,235.04,6181.43
 2023-06,2023,Padded Board 3.5 mm,Nos,26.24,164.15,4307.29
 2023-07,2023,Padded Board 3.5 mm,Nos,12.5,162.38,2029.75
@@ -558,7 +542,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Padded Board 3.5 mm,Nos,17.29,185.83,3213.06
 2025-11,2025,Padded Board 3.5 mm,Nos,20.73,188.55,3908.54
 2025-12,2025,Padded Board 3.5 mm,Nos,35.93,190.04,6828.18
-2026-01,2026,Padded Board 3.5 mm,Nos,29.66,200.39,5943.47
 2026-02,2026,Padded Board 3.5 mm,Nos,15.56,201.45,3134.61
 2023-06,2023,Shoe Polish,Nos,20.4,1400.66,28573.53
 2023-07,2023,Shoe Polish,Nos,24.62,1419.56,34949.58
@@ -591,7 +574,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Shoe Polish,Nos,16.53,1656.05,27374.47
 2025-11,2025,Shoe Polish,Nos,19.18,1639.54,31446.37
 2025-12,2025,Shoe Polish,Nos,33.67,1669.36,56207.22
-2026-01,2026,Shoe Polish,Nos,32.86,1715.69,56377.7
 2026-02,2026,Shoe Polish,Nos,50.93,1717.45,87469.7
 2023-06,2023,Eva Sheet Roll,Nos,10.52,5934.87,62434.84
 2023-07,2023,Eva Sheet Roll,Nos,19.07,6161.07,117491.53
@@ -624,7 +606,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Eva Sheet Roll,Nos,31.22,6817.45,212840.78
 2025-11,2025,Eva Sheet Roll,Nos,7.8,6842.95,53374.99
 2025-12,2025,Eva Sheet Roll,Nos,64.45,7104.74,457900.5
-2026-01,2026,Eva Sheet Roll,Nos,30.71,7517.01,230847.31
 2026-02,2026,Eva Sheet Roll,Nos,36.93,7484.29,276394.81
 2023-06,2023,Ankle Shoes,Nos,23.03,1196.88,27564.11
 2023-07,2023,Ankle Shoes,Nos,9.45,1201.57,11354.81
@@ -657,7 +638,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Ankle Shoes,Nos,32.02,1394.84,44662.91
 2025-11,2025,Ankle Shoes,Nos,15.73,1418.08,22306.4
 2025-12,2025,Ankle Shoes,Nos,30.28,1373.11,41577.85
-2026-01,2026,Ankle Shoes,Nos,22.46,1465.95,32925.14
 2026-02,2026,Ankle Shoes,Nos,35.0,1502.42,52584.82
 2023-06,2023,Boys Slippers,Nos,25.16,2545.49,64044.42
 2023-07,2023,Boys Slippers,Nos,23.2,2569.57,59613.95
@@ -690,7 +670,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Boys Slippers,Nos,15.87,2856.36,45330.43
 2025-11,2025,Boys Slippers,Nos,19.44,2816.27,54748.3
 2025-12,2025,Boys Slippers,Nos,38.3,2844.22,108933.58
-2026-01,2026,Boys Slippers,Nos,47.95,3161.53,151595.41
 2026-02,2026,Boys Slippers,Nos,24.77,3092.25,76595.06
 2023-06,2023,Deck Shoes,Nos,14.23,207.35,2950.6
 2023-07,2023,Deck Shoes,Nos,24.74,210.16,5199.4
@@ -723,7 +702,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Deck Shoes,Nos,28.44,249.95,7108.47
 2025-11,2025,Deck Shoes,Nos,15.66,238.22,3730.59
 2025-12,2025,Deck Shoes,Nos,33.79,245.44,8293.49
-2026-01,2026,Deck Shoes,Nos,47.54,264.26,12562.95
 2026-02,2026,Deck Shoes,Nos,26.53,266.21,7062.5
 2023-06,2023,Toe Cup 1.2 mm,Nos,7.28,5100.64,37132.63
 2023-07,2023,Toe Cup 1.2 mm,Nos,20.27,4918.52,99698.32
@@ -756,7 +734,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Toe Cup 1.2 mm,Nos,24.34,5855.37,142519.63
 2025-11,2025,Toe Cup 1.2 mm,Nos,18.28,5944.0,108656.28
 2025-12,2025,Toe Cup 1.2 mm,Nos,27.2,5928.44,161253.69
-2026-01,2026,Toe Cup 1.2 mm,Nos,35.12,6313.33,221724.23
 2026-02,2026,Toe Cup 1.2 mm,Nos,16.34,6305.38,103029.84
 2023-06,2023,Plain Board 2mm,Nos,24.36,1207.87,29423.65
 2023-07,2023,Plain Board 2mm,Nos,17.16,1223.02,20987.11
@@ -789,7 +766,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Plain Board 2mm,Nos,31.34,1361.99,42684.82
 2025-11,2025,Plain Board 2mm,Nos,11.23,1420.94,15957.1
 2025-12,2025,Plain Board 2mm,Nos,23.83,1373.9,32739.97
-2026-01,2026,Plain Board 2mm,Nos,31.82,1456.23,46337.19
 2026-02,2026,Plain Board 2mm,Nos,14.31,1506.04,21551.41
 2023-06,2023,PVC Shoe,Nos,11.0,2554.33,28097.61
 2023-07,2023,PVC Shoe,Nos,24.43,2648.61,64705.5
@@ -822,7 +798,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,PVC Shoe,Nos,27.47,3044.07,83620.58
 2025-11,2025,PVC Shoe,Nos,9.77,2929.81,28624.28
 2025-12,2025,PVC Shoe,Nos,33.56,2949.6,98988.48
-2026-01,2026,PVC Shoe,Nos,42.52,3276.69,139324.93
 2026-02,2026,PVC Shoe,Nos,31.71,3254.23,103191.49
 2023-06,2023,Rubber Slippers,Nos,9.55,2454.27,23438.29
 2023-07,2023,Rubber Slippers,Nos,24.41,2383.97,58192.78
@@ -855,7 +830,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Rubber Slippers,Nos,30.83,2786.34,85902.72
 2025-11,2025,Rubber Slippers,Nos,21.23,2777.72,58970.91
 2025-12,2025,Rubber Slippers,Nos,52.6,2710.08,142550.25
-2026-01,2026,Rubber Slippers,Nos,42.79,3030.73,129684.87
 2026-02,2026,Rubber Slippers,Nos,20.34,3020.94,61445.89
 2023-06,2023,Ladies Shoe,Nos,8.27,6281.02,51944.01
 2023-07,2023,Ladies Shoe,Nos,13.01,6213.31,80835.22
@@ -888,7 +862,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Ladies Shoe,Nos,26.03,7028.02,182939.38
 2025-11,2025,Ladies Shoe,Nos,19.81,7323.98,145088.13
 2025-12,2025,Ladies Shoe,Nos,50.04,7122.13,356391.39
-2026-01,2026,Ladies Shoe,Nos,19.08,7825.89,149317.96
 2026-02,2026,Ladies Shoe,Nos,45.51,7915.37,360228.5
 2023-06,2023,Ladies Shoe - O/L,Nos,25.24,1132.98,28596.45
 2023-07,2023,Ladies Shoe - O/L,Nos,7.13,1130.91,8063.41
@@ -921,7 +894,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Ladies Shoe - O/L,Nos,26.94,1291.22,34785.51
 2025-11,2025,Ladies Shoe - O/L,Nos,13.65,1273.66,17385.41
 2025-12,2025,Ladies Shoe - O/L,Nos,18.25,1273.72,23245.46
-2026-01,2026,Ladies Shoe - O/L,Nos,12.4,1358.75,16848.48
 2026-02,2026,Ladies Shoe - O/L,Nos,26.2,1395.12,36552.17
 2023-06,2023,Ladies Wallet,Nos,7.73,1479.7,11438.11
 2023-07,2023,Ladies Wallet,Nos,10.97,1484.27,16282.46
@@ -954,7 +926,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Ladies Wallet,Nos,18.47,1720.42,31776.07
 2025-11,2025,Ladies Wallet,Nos,19.83,1726.73,34241.07
 2025-12,2025,Ladies Wallet,Nos,47.59,1719.33,81822.81
-2026-01,2026,Ladies Wallet,Nos,33.73,1868.78,63033.82
 2026-02,2026,Ladies Wallet,Nos,20.37,1871.93,38131.29
 2023-06,2023,Ladies Wedding Shoe,Nos,14.89,924.67,13768.32
 2023-07,2023,Ladies Wedding Shoe,Nos,11.38,969.54,11033.33
@@ -987,7 +958,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Ladies Wedding Shoe,Nos,21.99,1070.42,23538.63
 2025-11,2025,Ladies Wedding Shoe,Nos,16.84,1128.53,19004.52
 2025-12,2025,Ladies Wedding Shoe,Nos,38.11,1096.87,41801.65
-2026-01,2026,Ladies Wedding Shoe,Nos,20.25,1207.57,24453.22
 2026-02,2026,Ladies Wedding Shoe,Nos,26.88,1172.86,31526.35
 2023-06,2023,Medical Shoes,Nos,30.32,1047.21,31751.31
 2023-07,2023,Medical Shoes,Nos,6.83,1027.39,7017.06
@@ -1020,7 +990,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Medical Shoes,Nos,14.1,1222.03,17230.6
 2025-11,2025,Medical Shoes,Nos,14.45,1236.26,17863.99
 2025-12,2025,Medical Shoes,Nos,23.64,1221.97,28887.27
-2026-01,2026,Medical Shoes,Nos,46.77,1336.87,62525.41
 2026-02,2026,Medical Shoes,Nos,28.32,1300.76,36837.47
 2023-06,2023,MLP Shoes -Boys,Nos,27.96,1502.57,42011.9
 2023-07,2023,MLP Shoes -Boys,Nos,19.06,1544.48,29437.72
@@ -1053,7 +1022,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,MLP Shoes -Boys,Nos,33.19,1732.35,57496.6
 2025-11,2025,MLP Shoes -Boys,Nos,19.49,1763.47,34370.06
 2025-12,2025,MLP Shoes -Boys,Nos,42.11,1750.81,73726.48
-2026-01,2026,MLP Shoes -Boys,Nos,19.72,1817.36,35838.33
 2026-02,2026,MLP Shoes -Boys,Nos,29.14,1872.85,54574.82
 2023-06,2023,Ladies Sandle J/L,Nos,6.84,829.11,5671.08
 2023-07,2023,Ladies Sandle J/L,Nos,15.17,824.76,12511.68
@@ -1086,7 +1054,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Ladies Sandle J/L,Nos,14.87,971.71,14449.37
 2025-11,2025,Ladies Sandle J/L,Nos,10.35,970.31,10042.72
 2025-12,2025,Ladies Sandle J/L,Nos,52.89,953.27,50418.25
-2026-01,2026,Ladies Sandle J/L,Nos,37.32,1019.04,38030.7
 2026-02,2026,Ladies Sandle J/L,Nos,45.16,1027.1,46383.92
 2023-06,2023,Key Tags,Nos,9.55,733.83,7008.05
 2023-07,2023,Key Tags,Nos,13.53,714.89,9672.46
@@ -1119,7 +1086,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Key Tags,Nos,22.79,826.2,18829.04
 2025-11,2025,Key Tags,Nos,6.29,820.15,5158.74
 2025-12,2025,Key Tags,Nos,28.88,815.67,23556.49
-2026-01,2026,Key Tags,Nos,12.61,918.01,11576.14
 2026-02,2026,Key Tags,Nos,49.68,903.87,44904.41
 2023-06,2023,Kids Shoe,Nos,21.1,958.78,20230.28
 2023-07,2023,Kids Shoe,Nos,14.68,935.02,13726.03
@@ -1152,7 +1118,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Kids Shoe,Nos,10.11,1075.27,10870.98
 2025-11,2025,Kids Shoe,Nos,17.28,1082.8,18710.77
 2025-12,2025,Kids Shoe,Nos,55.51,1098.77,60992.89
-2026-01,2026,Kids Shoe,Nos,27.3,1167.12,31862.44
 2026-02,2026,Kids Shoe,Nos,35.04,1171.04,41033.28
 2023-06,2023,Ladies Bags,Nos,22.08,257.0,5674.55
 2023-07,2023,Ladies Bags,Nos,18.61,250.65,4664.69
@@ -1185,7 +1150,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Ladies Bags,Nos,20.42,294.48,6013.26
 2025-11,2025,Ladies Bags,Nos,7.73,282.79,2185.94
 2025-12,2025,Ladies Bags,Nos,41.4,283.79,11748.79
-2026-01,2026,Ladies Bags,Nos,28.81,304.87,8783.23
 2026-02,2026,Ladies Bags,Nos,12.79,313.31,4007.29
 2023-06,2023,Ladies Coast Shoe,Nos,22.71,650.78,14779.21
 2023-07,2023,Ladies Coast Shoe,Nos,17.91,651.25,11663.9
@@ -1218,7 +1182,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Ladies Coast Shoe,Nos,22.79,767.19,17484.15
 2025-11,2025,Ladies Coast Shoe,Nos,16.27,773.23,12580.42
 2025-12,2025,Ladies Coast Shoe,Nos,26.41,750.47,19819.83
-2026-01,2026,Ladies Coast Shoe,Nos,33.66,782.53,26339.8
 2026-02,2026,Ladies Coast Shoe,Nos,38.17,799.91,30532.41
 2023-06,2023,Ladies Flat,Nos,16.11,3853.35,62077.43
 2023-07,2023,Ladies Flat,Nos,16.77,3708.61,62193.41
@@ -1251,7 +1214,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Ladies Flat,Nos,33.6,4307.58,144734.6
 2025-11,2025,Ladies Flat,Nos,16.1,4344.2,69941.69
 2025-12,2025,Ladies Flat,Nos,36.16,4348.96,157258.28
-2026-01,2026,Ladies Flat,Nos,11.36,4807.44,54612.55
 2026-02,2026,Ladies Flat,Nos,39.14,4786.28,187334.96
 2023-06,2023,Gents Wallets,Nos,25.6,1180.13,30211.37
 2023-07,2023,Gents Wallets,Nos,23.43,1187.15,27814.94
@@ -1284,7 +1246,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Gents Wallets,Nos,22.12,1389.02,30725.18
 2025-11,2025,Gents Wallets,Nos,18.78,1369.14,25712.45
 2025-12,2025,Gents Wallets,Nos,25.27,1390.57,35139.79
-2026-01,2026,Gents Wallets,Nos,46.62,1451.03,67646.92
 2026-02,2026,Gents Wallets,Nos,29.73,1498.42,44548.11
 2023-06,2023,Girls Sandles - Kids,Nos,25.18,795.93,20041.59
 2023-07,2023,Girls Sandles - Kids,Nos,24.88,783.94,19504.49
@@ -1317,7 +1278,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Girls Sandles - Kids,Nos,10.63,954.25,10143.66
 2025-11,2025,Girls Sandles - Kids,Nos,17.94,946.81,16985.69
 2025-12,2025,Girls Sandles - Kids,Nos,30.32,935.1,28352.31
-2026-01,2026,Girls Sandles - Kids,Nos,13.22,1011.83,13376.42
 2026-02,2026,Girls Sandles - Kids,Nos,19.61,986.58,19346.76
 2023-06,2023,Girls Sandles - Teen,Nos,9.78,2814.08,27521.67
 2023-07,2023,Girls Sandles - Teen,Nos,24.13,2825.2,68172.16
@@ -1350,7 +1310,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Girls Sandles - Teen,Nos,13.04,3320.08,43293.84
 2025-11,2025,Girls Sandles - Teen,Nos,10.38,3401.26,35305.09
 2025-12,2025,Girls Sandles - Teen,Nos,41.68,3371.82,140537.64
-2026-01,2026,Girls Sandles - Teen,Nos,29.56,3642.83,107682.02
 2026-02,2026,Girls Sandles - Teen,Nos,27.67,3667.67,101484.54
 2023-06,2023,IND Leather Belts,Nos,27.82,1649.27,45882.7
 2023-07,2023,IND Leather Belts,Nos,10.84,1625.23,17617.46
@@ -1383,7 +1342,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,IND Leather Belts,Nos,25.82,1902.85,49131.71
 2025-11,2025,IND Leather Belts,Nos,17.36,1931.93,33538.31
 2025-12,2025,IND Leather Belts,Nos,37.74,1932.61,72936.69
-2026-01,2026,IND Leather Belts,Nos,47.62,1988.47,94691.06
 2026-02,2026,IND Leather Belts,Nos,22.09,2083.14,46016.59
 2023-06,2023,IND Leather Wallets,Nos,10.23,2148.62,21980.38
 2023-07,2023,IND Leather Wallets,Nos,19.46,2189.11,42600.02
@@ -1416,7 +1374,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,IND Leather Wallets,Nos,21.7,2620.82,56871.74
 2025-11,2025,IND Leather Wallets,Nos,15.02,2488.42,37376.02
 2025-12,2025,IND Leather Wallets,Nos,61.2,2594.23,158766.97
-2026-01,2026,IND Leather Wallets,Nos,11.23,2751.23,30896.3
 2026-02,2026,IND Leather Wallets,Nos,47.73,2735.2,130551.17
 2023-06,2023,Kadam Shoe,Nos,28.0,2027.81,56778.68
 2023-07,2023,Kadam Shoe,Nos,15.42,2038.28,31430.33
@@ -1449,7 +1406,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Kadam Shoe,Nos,31.7,2259.08,71612.83
 2025-11,2025,Kadam Shoe,Nos,13.74,2360.02,32426.71
 2025-12,2025,Kadam Shoe,Nos,21.63,2367.02,51198.61
-2026-01,2026,Kadam Shoe,Nos,30.27,2429.8,73549.91
 2026-02,2026,Kadam Shoe,Nos,32.08,2425.02,77794.69
 2023-06,2023,Gents Bags,Nos,18.53,3439.18,63728.07
 2023-07,2023,Gents Bags,Nos,26.04,3494.2,90988.91
@@ -1482,7 +1438,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Gents Bags,Nos,33.49,4025.92,134828.11
 2025-11,2025,Gents Bags,Nos,17.6,4039.74,71099.39
 2025-12,2025,Gents Bags,Nos,41.73,4120.77,171959.76
-2026-01,2026,Gents Bags,Nos,21.58,4370.99,94325.9
 2026-02,2026,Gents Bags,Nos,23.03,4410.1,101564.59
 2023-06,2023,Gents Belts,Nos,16.07,2064.0,33168.53
 2023-07,2023,Gents Belts,Nos,27.85,2149.98,59877.01
@@ -1515,7 +1470,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Gents Belts,Nos,15.14,2497.03,37805.09
 2025-11,2025,Gents Belts,Nos,7.7,2390.18,18404.37
 2025-12,2025,Gents Belts,Nos,49.32,2397.43,118241.47
-2026-01,2026,Gents Belts,Nos,45.26,2569.4,116291.01
 2026-02,2026,Gents Belts,Nos,35.94,2575.03,92546.75
 2023-06,2023,Gents Sandle J/L,Nos,21.99,1436.15,31581.01
 2023-07,2023,Gents Sandle J/L,Nos,11.07,1412.65,15638.0
@@ -1548,7 +1502,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Gents Sandle J/L,Nos,29.66,1646.76,48842.85
 2025-11,2025,Gents Sandle J/L,Nos,14.1,1627.91,22953.5
 2025-12,2025,Gents Sandle J/L,Nos,57.66,1644.55,94824.86
-2026-01,2026,Gents Sandle J/L,Nos,14.51,1710.28,24816.16
 2026-02,2026,Gents Sandle J/L,Nos,33.75,1709.65,57700.7
 2023-06,2023,Gents Sandles,Nos,21.51,1698.76,36540.3
 2023-07,2023,Gents Sandles,Nos,13.86,1698.06,23535.15
@@ -1581,7 +1534,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Gents Sandles,Nos,16.1,1924.13,30978.53
 2025-11,2025,Gents Sandles,Nos,12.75,1909.5,24346.14
 2025-12,2025,Gents Sandles,Nos,64.87,1967.63,127640.34
-2026-01,2026,Gents Sandles,Nos,35.09,2043.74,71714.96
 2026-02,2026,Gents Sandles,Nos,31.18,2033.27,63397.22
 2023-06,2023,Gents Shoe World Eye,Nos,8.18,1289.97,10551.97
 2023-07,2023,Gents Shoe World Eye,Nos,23.63,1273.1,30083.42
@@ -1614,7 +1566,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Gents Shoe World Eye,Nos,13.24,1505.84,19937.29
 2025-11,2025,Gents Shoe World Eye,Nos,13.58,1503.24,20413.99
 2025-12,2025,Gents Shoe World Eye,Nos,26.71,1548.97,41372.95
-2026-01,2026,Gents Shoe World Eye,Nos,48.22,1616.62,77953.34
 2026-02,2026,Gents Shoe World Eye,Nos,41.07,1653.21,67897.34
 2023-06,2023,Gents Slippers,Nos,26.25,1700.59,44640.51
 2023-07,2023,Gents Slippers,Nos,7.72,1655.96,12784.01
@@ -1647,7 +1598,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Gents Slippers,Nos,32.48,2027.02,65837.55
 2025-11,2025,Gents Slippers,Nos,9.18,1939.46,17804.25
 2025-12,2025,Gents Slippers,Nos,66.09,1959.36,129494.3
-2026-01,2026,Gents Slippers,Nos,28.99,2123.5,61560.3
 2026-02,2026,Gents Slippers,Nos,50.82,2134.2,108459.83
 2023-06,2023,MLP Shoes - Gents,Nos,29.71,2391.14,71040.75
 2023-07,2023,MLP Shoes - Gents,Nos,27.52,2364.02,65057.84
@@ -1680,7 +1630,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,MLP Shoes - Gents,Nos,10.31,2705.9,27897.82
 2025-11,2025,MLP Shoes - Gents,Nos,14.02,2834.36,39737.69
 2025-12,2025,MLP Shoes - Gents,Nos,39.99,2775.66,110998.51
-2026-01,2026,MLP Shoes - Gents,Nos,38.99,2907.31,113355.96
 2026-02,2026,MLP Shoes - Gents,Nos,30.15,2900.01,87435.33
 2023-06,2023,MLP Shoes - Girls,Nos,21.51,1517.48,32640.91
 2023-07,2023,MLP Shoes - Girls,Nos,16.03,1594.68,25562.72
@@ -1713,7 +1662,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,MLP Shoes - Girls,Nos,28.44,1835.43,52199.63
 2025-11,2025,MLP Shoes - Girls,Nos,19.02,1774.62,33753.32
 2025-12,2025,MLP Shoes - Girls,Nos,15.54,1832.1,28470.83
-2026-01,2026,MLP Shoes - Girls,Nos,43.46,1886.15,81972.23
 2026-02,2026,MLP Shoes - Girls,Nos,19.3,1907.63,36817.35
 2023-06,2023,MLP Shoes - Ladies,Nos,7.37,2473.74,18231.5
 2023-07,2023,MLP Shoes - Ladies,Nos,26.35,2566.06,67615.65
@@ -1746,7 +1694,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,MLP Shoes - Ladies,Nos,22.77,2933.24,66789.95
 2025-11,2025,MLP Shoes - Ladies,Nos,14.54,2945.88,42833.17
 2025-12,2025,MLP Shoes - Ladies,Nos,65.8,2977.96,195949.81
-2026-01,2026,MLP Shoes - Ladies,Nos,27.46,3159.91,86771.06
 2026-02,2026,MLP Shoes - Ladies,Nos,33.33,3082.62,102743.86
 2023-06,2023,T W Shoe,Nos,7.87,2107.55,16586.38
 2023-07,2023,T W Shoe,Nos,27.86,2089.18,58204.42
@@ -1779,7 +1726,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,T W Shoe,Nos,14.84,2491.89,36979.71
 2025-11,2025,T W Shoe,Nos,15.66,2379.81,37267.77
 2025-12,2025,T W Shoe,Nos,54.88,2502.32,137327.32
-2026-01,2026,T W Shoe,Nos,39.82,2562.35,102032.86
 2026-02,2026,T W Shoe,Nos,45.98,2600.23,119558.51
 2023-06,2023,School Socks 2 Tone L M,Nos,29.99,156.27,4686.65
 2023-07,2023,School Socks 2 Tone L M,Nos,6.55,155.14,1016.19
@@ -1812,7 +1758,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,School Socks 2 Tone L M,Nos,23.35,177.89,4153.73
 2025-11,2025,School Socks 2 Tone L M,Nos,9.61,175.55,1687.01
 2025-12,2025,School Socks 2 Tone L M,Nos,41.27,180.08,7432.01
-2026-01,2026,School Socks 2 Tone L M,Nos,33.28,193.21,6429.99
 2026-02,2026,School Socks 2 Tone L M,Nos,11.66,190.79,2224.56
 2023-06,2023,School Socks Plain Black L,Nos,14.9,164.55,2451.87
 2023-07,2023,School Socks Plain Black L,Nos,18.65,163.2,3043.65
@@ -1845,7 +1790,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,School Socks Plain Black L,Nos,14.33,186.99,2679.55
 2025-11,2025,School Socks Plain Black L,Nos,17.73,185.38,3286.77
 2025-12,2025,School Socks Plain Black L,Nos,55.88,190.42,10640.63
-2026-01,2026,School Socks Plain Black L,Nos,45.21,197.7,8937.97
 2026-02,2026,School Socks Plain Black L,Nos,45.36,198.2,8990.43
 2023-06,2023,School Socks Plain White L M,Nos,26.89,149.11,4009.68
 2023-07,2023,School Socks Plain White L M,Nos,22.41,150.15,3364.91
@@ -1878,7 +1822,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,School Socks Plain White L M,Nos,26.28,175.07,4600.75
 2025-11,2025,School Socks Plain White L M,Nos,18.73,172.43,3229.52
 2025-12,2025,School Socks Plain White L M,Nos,25.58,178.47,4565.33
-2026-01,2026,School Socks Plain White L M,Nos,26.84,183.99,4938.17
 2026-02,2026,School Socks Plain White L M,Nos,25.76,191.03,4920.91
 2023-06,2023,Shoes (K. Thomas),Nos,15.73,193.77,3047.98
 2023-07,2023,Shoes (K. Thomas),Nos,13.31,195.48,2601.9
@@ -1911,7 +1854,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Shoes (K. Thomas),Nos,20.5,232.29,4762.01
 2025-11,2025,Shoes (K. Thomas),Nos,17.04,231.88,3951.32
 2025-12,2025,Shoes (K. Thomas),Nos,46.39,227.82,10568.38
-2026-01,2026,Shoes (K. Thomas),Nos,23.07,248.77,5739.1
 2026-02,2026,Shoes (K. Thomas),Nos,14.2,237.4,3371.11
 2023-06,2023,Shoes Renown,Nos,9.33,6384.77,59569.92
 2023-07,2023,Shoes Renown,Nos,23.33,6409.6,149536.01
@@ -1944,7 +1886,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Shoes Renown,Nos,32.29,7500.16,242180.01
 2025-11,2025,Shoes Renown,Nos,20.09,7707.12,154835.96
 2025-12,2025,Shoes Renown,Nos,23.01,7479.0,172091.8
-2026-01,2026,Shoes Renown,Nos,25.97,7825.15,203219.06
 2026-02,2026,Shoes Renown,Nos,21.81,7904.29,172392.47
 2023-06,2023,Shoes Tan (Nu Buck),Nos,18.92,4984.51,94307.0
 2023-07,2023,Shoes Tan (Nu Buck),Nos,14.83,5017.41,74408.19
@@ -1977,7 +1918,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Shoes Tan (Nu Buck),Nos,21.05,5813.97,122384.04
 2025-11,2025,Shoes Tan (Nu Buck),Nos,17.77,5634.9,100132.1
 2025-12,2025,Shoes Tan (Nu Buck),Nos,22.21,5862.94,130215.91
-2026-01,2026,Shoes Tan (Nu Buck),Nos,20.57,6117.18,125830.44
 2026-02,2026,Shoes Tan (Nu Buck),Nos,42.33,6182.02,261685.04
 2023-06,2023,Saupa Ladies,Nos,18.11,5345.25,96802.47
 2023-07,2023,Saupa Ladies,Nos,10.87,5176.05,56263.63
@@ -2010,7 +1950,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Saupa Ladies,Nos,8.19,5957.07,48788.38
 2025-11,2025,Saupa Ladies,Nos,19.52,6170.8,120454.02
 2025-12,2025,Saupa Ladies,Nos,57.1,6037.43,344737.49
-2026-01,2026,Saupa Ladies,Nos,14.33,6485.79,92941.35
 2026-02,2026,Saupa Ladies,Nos,14.98,6502.13,97401.92
 2023-06,2023,School Bag,Nos,29.38,880.35,25864.57
 2023-07,2023,School Bag,Nos,12.38,896.21,11095.09
@@ -2043,7 +1982,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,School Bag,Nos,33.76,1021.83,34496.84
 2025-11,2025,School Bag,Nos,9.41,1032.59,9716.64
 2025-12,2025,School Bag,Nos,27.62,1038.22,28675.51
-2026-01,2026,School Bag,Nos,37.6,1135.68,42701.6
 2026-02,2026,School Bag,Nos,36.97,1109.65,41023.91
 2023-06,2023,School Shoes,Nos,22.76,389.95,8875.29
 2023-07,2023,School Shoes,Nos,15.64,374.68,5859.99
@@ -2076,7 +2014,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,School Shoes,Nos,16.98,428.76,7280.37
 2025-11,2025,School Shoes,Nos,15.6,430.73,6719.44
 2025-12,2025,School Shoes,Nos,50.88,441.76,22476.5
-2026-01,2026,School Shoes,Nos,28.24,463.33,13084.36
 2026-02,2026,School Shoes,Nos,42.81,460.73,19724.02
 2023-06,2023,School Shoes - Leather,Nos,7.4,1788.23,13232.9
 2023-07,2023,School Shoes - Leather,Nos,26.72,1792.48,47895.08
@@ -2109,7 +2046,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,School Shoes - Leather,Nos,20.43,2125.87,43431.62
 2025-11,2025,School Shoes - Leather,Nos,20.47,2102.92,43046.72
 2025-12,2025,School Shoes - Leather,Nos,45.99,2040.41,93838.37
-2026-01,2026,School Shoes - Leather,Nos,45.52,2193.83,99862.95
 2026-02,2026,School Shoes - Leather,Nos,32.01,2230.57,71400.55
 2023-06,2023,School Socks,Nos,24.47,2089.9,51139.81
 2023-07,2023,School Socks,Nos,23.01,2088.51,48056.72
@@ -2142,7 +2078,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,School Socks,Nos,9.71,2407.3,23374.87
 2025-11,2025,School Socks,Nos,15.22,2415.46,36763.23
 2025-12,2025,School Socks,Nos,64.21,2331.47,149703.93
-2026-01,2026,School Socks,Nos,34.88,2615.97,91244.93
 2026-02,2026,School Socks,Nos,51.08,2623.54,134010.61
 2023-06,2023,School Socks 2 Tone CM S,Nos,26.96,149.92,4041.8
 2023-07,2023,School Socks 2 Tone CM S,Nos,20.18,149.09,3008.55
@@ -2175,7 +2110,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,School Socks 2 Tone CM S,Nos,13.81,173.35,2393.93
 2025-11,2025,School Socks 2 Tone CM S,Nos,7.71,182.73,1408.85
 2025-12,2025,School Socks 2 Tone CM S,Nos,32.9,173.87,5720.28
-2026-01,2026,School Socks 2 Tone CM S,Nos,35.4,193.41,6846.76
 2026-02,2026,School Socks 2 Tone CM S,Nos,18.87,192.67,3635.59
 2023-06,2023,Other Sales,Nos,19.68,1525.46,30020.98
 2023-07,2023,Other Sales,Nos,17.37,1504.06,26125.46
@@ -2208,7 +2142,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Other Sales,Nos,19.54,1691.47,33051.33
 2025-11,2025,Other Sales,Nos,21.18,1747.83,37019.14
 2025-12,2025,Other Sales,Nos,47.75,1710.94,81697.62
-2026-01,2026,Other Sales,Nos,37.47,1907.74,71483.04
 2026-02,2026,Other Sales,Nos,48.56,1898.01,92167.26
 2023-06,2023,Test DB Lanka Leather,Nos,15.15,2538.01,38450.89
 2023-07,2023,Test DB Lanka Leather,Nos,12.41,2483.54,30820.74
@@ -2241,7 +2174,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Test DB Lanka Leather,Nos,33.34,2985.7,99543.34
 2025-11,2025,Test DB Lanka Leather,Nos,14.57,2884.25,42023.56
 2025-12,2025,Test DB Lanka Leather,Nos,63.15,2838.2,179232.2
-2026-01,2026,Test DB Lanka Leather,Nos,39.61,3126.81,123853.08
 2026-02,2026,Test DB Lanka Leather,Nos,19.55,3067.94,59978.15
 2023-06,2023,Leather Scraps,KG,50.04,437.77,21906.04
 2023-07,2023,Leather Scraps,KG,45.21,447.63,20237.34
@@ -2274,7 +2206,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Leather Scraps,KG,43.77,525.76,23012.56
 2025-11,2025,Leather Scraps,KG,21.1,526.12,11101.12
 2025-12,2025,Leather Scraps,KG,51.0,509.49,25984.12
-2026-01,2026,Leather Scraps,KG,51.84,573.0,29704.34
 2026-02,2026,Leather Scraps,KG,74.54,547.82,40834.7
 2023-06,2023,Thread Spool,Nos,27.05,84.04,2273.23
 2023-07,2023,Thread Spool,Nos,10.29,85.46,879.37
@@ -2307,7 +2238,6 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Thread Spool,Nos,33.74,100.63,3395.24
 2025-11,2025,Thread Spool,Nos,6.27,98.33,616.56
 2025-12,2025,Thread Spool,Nos,29.26,95.86,2805.01
-2026-01,2026,Thread Spool,Nos,42.54,102.93,4378.83
 2026-02,2026,Thread Spool,Nos,33.36,107.95,3601.22
 2023-06,2023,Eyelets Pack,Nos,18.41,121.32,2233.53
 2023-07,2023,Eyelets Pack,Nos,25.87,117.18,3031.42
@@ -2340,5 +2270,4 @@ month,year,product,unit,quantity,rate,value
 2025-10,2025,Eyelets Pack,Nos,19.3,142.04,2741.42
 2025-11,2025,Eyelets Pack,Nos,16.93,136.45,2310.04
 2025-12,2025,Eyelets Pack,Nos,17.3,136.06,2353.91
-2026-01,2026,Eyelets Pack,Nos,23.28,149.81,3487.69
 2026-02,2026,Eyelets Pack,Nos,38.06,146.68,5582.49
