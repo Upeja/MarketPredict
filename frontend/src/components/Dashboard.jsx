@@ -55,7 +55,7 @@ function Dashboard() {
       if (response.data.available_products?.length > 0) {
         setSelectedProduct(response.data.available_products[0]);
       }
-      // Update global last updated
+      
       if (response.data.last_updated) {
         setLastUpdated(response.data.last_updated.substring(0, 7));
       }

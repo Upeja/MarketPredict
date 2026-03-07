@@ -1,4 +1,4 @@
-// frontend/src/pages/PredictionPage.jsx
+
 
 import React, { useEffect, useState } from "react";
 import axios from "axios";
@@ -19,9 +19,7 @@ function PredictionPage() {
   const [history, setHistory] = useState([]);
   const [loading, setLoading] = useState(false);
 
-  /* =========================
-     LOAD PRODUCTS
-     ========================= */
+  
   useEffect(() => {
     axios
       .get("http://127.0.0.1:5000/api/products")
@@ -32,9 +30,7 @@ function PredictionPage() {
       .catch(() => console.error("Failed to load products"));
   }, []);
 
-  /* =========================
-     FETCH HISTORY + PREDICTION
-     ========================= */
+  
   const fetchAll = async (product) => {
     if (!product) return;
 

@@ -15,9 +15,7 @@ MODEL_DIR = ROOT / "model_files"
 
 SEQ_LEN = 6
 
-# --------------------------------------------------
-# Helpers
-# --------------------------------------------------
+
 def safe_name(name: str) -> str:
     return re.sub(r'[\\/:*?"<>|]', "_", name)
 

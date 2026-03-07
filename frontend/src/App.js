@@ -3,7 +3,7 @@ import { AppProvider, useAppContext } from "./context/AppContext";
 import { ToastProvider } from "./context/ToastContext";
 import AppLayout from "./layout/AppLayout";
 
-// Pages
+
 import DashboardPage from "./pages/DashboardPage";
 import CSVUploadPage from "./pages/CSVUploadPage";
 import ManualPredictPage from "./pages/ManualPredictPage";
@@ -12,10 +12,7 @@ import Login from "./pages/Login";
 import ReportsPage from "./pages/ReportsPage";
 import AdminPage from "./pages/AdminPage";
 
-/* ------------------------------------------------------------------ *
- * PrivateRoute — redirects to /login if not authenticated             *
- * AdminRoute  — also checks role === 'admin'                          *
- * ------------------------------------------------------------------ */
+
 function PrivateRoute({ children }) {
   const { currentUser } = useAppContext();
   if (!currentUser) return <Navigate to="/login" replace />;

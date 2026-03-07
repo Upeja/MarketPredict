@@ -10,7 +10,7 @@ function AdminPage() {
     const { currentUser } = useAppContext();
     const [activeTab, setActiveTab] = useState("users");
 
-    // Extra safety guard (App.js AdminRoute handles primary guarding)
+    
     if (!currentUser || currentUser.role !== "admin") {
         return <Navigate to="/dashboard" replace />;
     }

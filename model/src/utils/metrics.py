@@ -9,9 +9,7 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 import math
 
 
-# ─────────────────────────────────────────────────────────────
-# GRU metrics
-# ─────────────────────────────────────────────────────────────
+
 
 def compute_gru_metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict:
     """
@@ -32,9 +30,7 @@ def compute_gru_metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict:
     }
 
 
-# ─────────────────────────────────────────────────────────────
-# Moving-Average baseline metrics
-# ─────────────────────────────────────────────────────────────
+
 
 BASELINE_WINDOW = 3
 

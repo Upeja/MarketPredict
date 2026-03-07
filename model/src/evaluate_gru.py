@@ -1,4 +1,4 @@
-# model/src/evaluate_gru.py
+
 
 import numpy as np
 import pandas as pd
@@ -12,24 +12,18 @@ import matplotlib.pyplot as plt
 
 print("===== GRU Model Evaluation (MAE / RMSE) =====")
 
-# -----------------------------
-# Paths
-# -----------------------------
+
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "dataset" / "cleaned_sales_long.csv"
 MODEL_DIR = ROOT / "model" / "model_files"
 
 SEQ_LEN = 6
 
-# -----------------------------
-# Helpers
-# -----------------------------
+
 def safe_name(name: str) -> str:
     return re.sub(r'[\\/:*?"<>|]', "_", name)
 
-# -----------------------------
-# Load Data
-# -----------------------------
+
 df = pd.read_csv(DATA)
 df["month"] = pd.to_datetime(df["month"])
 
@@ -37,9 +31,7 @@ products = df["product"].unique()
 
 results = []
 
-# -----------------------------
-# Evaluate per product
-# -----------------------------
+
 for product in products:
     print(f"\nEvaluating {product}")
 
@@ -64,9 +56,7 @@ for product in products:
 
     scaled = scaler.transform(values)
 
-    # -----------------------------
-    # Train / Test split
-    # -----------------------------
+    
     split = int(len(scaled) * 0.8)
     test_data = scaled[split - SEQ_LEN:]
 
@@ -83,12 +73,10 @@ for product in products:
         print("No test samples → skipped")
         continue
 
-    # -----------------------------
-    # Predict
-    # -----------------------------
+   
     preds_scaled = model.predict(X_test, verbose=0)
 
-    # Inverse transform
+    
     y_true = scaler.inverse_transform(
         np.hstack([y_test.reshape(-1, 1)])
     ).flatten()
@@ -102,7 +90,7 @@ for product in products:
         y_test_pred_base_scaled.reshape(-1, 1)
     ).flatten()
 
-    # Save plot for first product (or specific product)
+    
     if product == "Ankle Shoes" or product == products[0]:
         plt.figure()
         plt.plot(y_true, label="Actual")
@@ -117,9 +105,7 @@ for product in products:
         plt.close()
         print(f"Saved Actual vs Predicted plot for {product}")
 
-    # -----------------------------
-    # Metrics
-    # -----------------------------
+   
     mae = mean_absolute_error(y_true, y_pred)
     rmse = math.sqrt(mean_squared_error(y_true, y_pred))
 
@@ -131,9 +117,7 @@ for product in products:
         "RMSE": round(rmse, 2)
     })
 
-# -----------------------------
-# Save results
-# -----------------------------
+
 results_df = pd.DataFrame(results)
 out_file = ROOT / "model" / "evaluation_results.csv"
 results_df.to_csv(out_file, index=False)

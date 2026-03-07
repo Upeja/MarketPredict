@@ -1,8 +1,4 @@
--- ============================================================
---  MarketPredict Database Schema
---  Run this file in MySQL Workbench or CLI to set up the DB
---  Usage: mysql -u root -p < database/schema.sql
--- ============================================================
+
 
 CREATE DATABASE IF NOT EXISTS marketpredict_db
   CHARACTER SET utf8mb4
@@ -10,10 +6,7 @@ CREATE DATABASE IF NOT EXISTS marketpredict_db
 
 USE marketpredict_db;
 
--- ============================================================
---  TABLE 1: users
---  Stores staff and admin accounts
--- ============================================================
+
 CREATE TABLE IF NOT EXISTS users (
   id            INT AUTO_INCREMENT PRIMARY KEY,
   username      VARCHAR(50)  NOT NULL UNIQUE,
@@ -24,31 +17,9 @@ CREATE TABLE IF NOT EXISTS users (
   updated_at    DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
--- Upgrade: safely add columns that may be missing in older installations
-DROP PROCEDURE IF EXISTS mp_upgrade_users;
-DELIMITER //
-CREATE PROCEDURE mp_upgrade_users()
-BEGIN
-  -- Add is_active if missing
-  IF NOT EXISTS (
-    SELECT 1 FROM information_schema.COLUMNS
-    WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'users' AND COLUMN_NAME = 'is_active'
-  ) THEN
-    ALTER TABLE users ADD COLUMN is_active TINYINT(1) NOT NULL DEFAULT 1;
-  END IF;
-  -- Add updated_at if missing
-  IF NOT EXISTS (
-    SELECT 1 FROM information_schema.COLUMNS
-    WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'users' AND COLUMN_NAME = 'updated_at'
-  ) THEN
-    ALTER TABLE users ADD COLUMN updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP;
-  END IF;
-  -- Ensure role column has correct ENUM
-  ALTER TABLE users MODIFY COLUMN role ENUM('admin','staff') NOT NULL DEFAULT 'staff';
-END //
-DELIMITER ;
-CALL mp_upgrade_users();
-DROP PROCEDURE IF EXISTS mp_upgrade_users;
+
+-- Ensure role column has correct ENUM values (safe to run on existing installs)
+ALTER TABLE users MODIFY COLUMN role ENUM('admin','staff') NOT NULL DEFAULT 'staff';
 
 
 -- ============================================================

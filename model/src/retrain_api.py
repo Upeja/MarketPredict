@@ -34,13 +34,13 @@ from .utils.analytics_store import save_analytics
 
 router = APIRouter(prefix="/retrain", tags=["Retrain"])
 
-# ── Paths ──────────────────────────────────────────────────────
+
 ROOT      = Path(__file__).resolve().parents[1]
 DATA      = ROOT / "dataset" / "cleaned_sales_long.csv"
 MODEL_DIR = ROOT / "model_files"
 MODEL_DIR.mkdir(parents=True, exist_ok=True)
 
-# ── Config ─────────────────────────────────────────────────────
+
 SEQ_LEN    = 6
 EPOCHS     = 60
 BATCH_SIZE = 8

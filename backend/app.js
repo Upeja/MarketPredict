@@ -10,9 +10,7 @@ const mysql = require("mysql2/promise");
 
 const JWT_SECRET = process.env.JWT_SECRET || "marketpredict_secret_key_2026";
 
-/* ============================================================
-   MYSQL POOL
-   ============================================================ */
+
 const pool = mysql.createPool({
   host: process.env.DB_HOST || "localhost",
   user: process.env.DB_USER || "root",
@@ -23,9 +21,7 @@ const pool = mysql.createPool({
   queueLimit: 0,
 });
 
-/* ============================================================
-   MIDDLEWARE — JWT AUTH
-   ============================================================ */
+
 const authenticateToken = (req, res, next) => {
   const authHeader = req.headers["authorization"];
   const token = authHeader && authHeader.split(" ")[1];
@@ -39,9 +35,7 @@ const authenticateToken = (req, res, next) => {
   });
 };
 
-/* ============================================================
-   MIDDLEWARE — ADMIN ONLY
-   ============================================================ */
+
 const requireAdmin = (req, res, next) => {
   if (!req.user || req.user.role !== "admin") {
     return res.status(403).json({ message: "Access denied. Admin role required." });

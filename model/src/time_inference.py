@@ -1,4 +1,4 @@
-# model/src/time_inference.py
+
 
 import time
 import numpy as np
@@ -23,7 +23,7 @@ def measure_inference(product):
 
     if not model_path.exists():
         print(f"Model not found for {product}")
-        # Try another product if "Ankle Shoes" not available
+        
         df = pd.read_csv(DATA)
         products = df["product"].unique()
         if len(products) > 0 and product != products[0]:
@@ -31,14 +31,14 @@ def measure_inference(product):
             measure_inference(products[0])
         return
 
-    # Measure load time
+    
     t0_load = time.time()
     model = load_model(model_path)
     scaler = joblib.load(scaler_path)
     t1_load = time.time()
     print(f"[{product}] Model & Scaler Load Time: {(t1_load - t0_load)*1000:.2f} ms")
 
-    # Prepare data
+    
     df = pd.read_csv(DATA)
     df_p = df[df["product"] == product].sort_values("month")
     
@@ -47,7 +47,7 @@ def measure_inference(product):
     
     X_input = scaled[-SEQ_LEN:].reshape(1, SEQ_LEN, 1)
 
-    # Warmup to compile TF graph
+    
     model.predict(X_input, verbose=0)
 
     times = []
